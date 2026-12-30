@@ -22,5 +22,18 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - run: npm run verify
+      # GitHub Windows runner 的默认 TEMP 是联接路径；文件搜索测试的
+      # realpath 范围校验会因而失败。这里改用独立的真实目录。
+      - name: Use a real temp directory
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force -Path C:\runner-temp | Out-Null
+      - name: Install dependencies
+        run: npm ci
+        env:
+          TEMP: C:\runner-temp
+          TMP: C:\runner-temp
+      - name: Verify
+        run: npm run verify
+        env:
+          TEMP: C:\runner-temp
+          TMP: C:\runner-temp
