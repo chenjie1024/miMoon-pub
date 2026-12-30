@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- 安全策略：禁止外部连接、对象嵌入和表单提交；unsafe-eval 仅用于 Vue 运行时模板编译。 -->
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: http: https: mimoon-plugin:; connect-src 'none'; object-src 'none'; frame-src mimoon-plugin:; base-uri 'none'; form-action 'none';"
+  />
+  <title>miMoon</title>
+  <!-- 主题变量与基础样式常驻：首帧就要有底色和字体，不能等脚本注入。 -->
+  <link rel="stylesheet" href="src/styles/tokens.css" />
+  <link rel="stylesheet" href="src/styles/base.css" />
+  <link rel="stylesheet" href="src/styles/system.css" />
+  <!-- 跨窗口复用的控件基元（.btn / .keycap）：多个窗口都用，不能只挂在某一个 feature 上。 -->
+  <link rel="stylesheet" href="src/styles/controls.css" />
+</head>
+<body>
+  <div id="app"></div>
+  <!-- Vue 与加载器常驻；其余 feature 由 bootstrap/loader.js 按 ?window= 注入。 -->
+  <script src="vendor/vue.global.prod.js"></script>
+  <script src="src/bootstrap/manifest.js"></script>
+  <script src="src/bootstrap/loader.js"></script>
+</body>
+</html>

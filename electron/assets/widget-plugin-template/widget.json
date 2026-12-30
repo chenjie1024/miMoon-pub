@@ -1,0 +1,44 @@
+{
+  "apiVersion": 1,
+  "id": "hello-widget",
+  "name": "示例：今日心情",
+  "version": "1.0.0",
+  "description": "记录今天的心情次数，并显示在灵动岛上。可复制这个目录做自己的小组件。",
+  "author": "miMoon",
+  "icon": "icon.svg",
+  "surfaces": ["board", "island", "compact", "screen"],
+  "entries": {
+    "board": "board.html",
+    "island": "island.html",
+    "compact": "compact.html",
+    "screen": "screen.html"
+  },
+  "island": { "width": 96, "icon": "square2Stack" },
+  "screen": { "width": 320, "height": 260 },
+  "tags": ["示例", "本地存储", "上岛"],
+  "config": [
+    {
+      "key": "title",
+      "label": "标题",
+      "type": "text",
+      "default": "今天的心情",
+      "maxLength": 20
+    },
+    {
+      "key": "tone",
+      "label": "语气",
+      "type": "select",
+      "default": "calm",
+      "options": [
+        { "value": "calm", "label": "平静" },
+        { "value": "happy", "label": "开心" }
+      ]
+    },
+    {
+      "key": "remind",
+      "label": "显示提醒",
+      "type": "boolean",
+      "default": true
+    }
+  ]
+}

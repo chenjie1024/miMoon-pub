@@ -1,0 +1,29 @@
+node_modules/
+.npm-cache/
+dist/
+.build/
+release/
+*.log
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+.agents/
+.dsh/
+skills-lock.json
+
+# 本地密钥与凭据：任何情况下都不要提交
+*.pem
+.mimoon-keys/
+keys/
+.env
+.env.*
+
+# 本地开发与工具文件
+.idea/
+.vscode/
+.poc/
+.dev-user-data/
+.DS_Store
+Thumbs.db

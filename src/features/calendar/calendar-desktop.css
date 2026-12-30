@@ -1,0 +1,303 @@
+/* 桌面日历小窗：透明窗口里的一张紧凑月历卡片。 */
+
+body[data-kind="calendar-desktop"] {
+  background: transparent;
+  overflow: hidden;
+}
+
+.cd {
+  --cd-ink: #1b2233;
+  --cd-muted: #5f6a80;
+  --cd-faint: #8e97aa;
+  --cd-line: rgba(26, 38, 64, 0.1);
+  --cd-accent: #6b5cf0;
+  --cd-accent-soft: rgba(107, 92, 240, 0.14);
+  --cd-hover: rgba(20, 25, 40, 0.06);
+  --cd-danger: #dd5a51;
+  --cd-amber: #c98a2b;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 9px 11px 7px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: 18px;
+  color: var(--cd-ink);
+  color-scheme: light;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.97), rgba(240, 242, 252, 0.95));
+  box-shadow:
+    0 18px 44px -20px rgba(30, 42, 80, 0.45),
+    0 2px 8px rgba(30, 42, 80, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+[data-theme="dark"] .cd {
+  --cd-ink: #eaeef8;
+  --cd-muted: #9aa4b9;
+  --cd-faint: #6f7890;
+  --cd-line: rgba(255, 255, 255, 0.1);
+  --cd-accent: #a192ff;
+  --cd-accent-soft: rgba(161, 146, 255, 0.16);
+  --cd-hover: rgba(255, 255, 255, 0.08);
+  --cd-danger: #ff8176;
+  --cd-amber: #e6b76c;
+  border-color: rgba(255, 255, 255, 0.09);
+  color-scheme: dark;
+  background: linear-gradient(165deg, rgba(29, 33, 50, 0.97), rgba(13, 16, 27, 0.97));
+  box-shadow:
+    0 20px 48px -22px rgba(0, 0, 0, 0.85),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.cd *,
+.cd *::before,
+.cd *::after {
+  box-sizing: border-box;
+}
+
+.cd button {
+  font: inherit;
+  color: inherit;
+}
+
+.cd .icon {
+  display: grid;
+  place-items: center;
+  line-height: 0;
+}
+
+.cd .icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cd :focus-visible {
+  outline: 2px solid var(--cd-accent);
+  outline-offset: 1px;
+}
+
+/* ---------- 头部：可拖动，按钮不参与拖动 ---------- */
+
+.cd-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  height: 32px;
+  -webkit-app-region: drag;
+}
+
+.cd-head-left {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.cd-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 0 3px;
+  overflow: hidden;
+  color: var(--cd-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+.cd-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.cd-head button {
+  -webkit-app-region: no-drag;
+}
+
+.cd-nav,
+.cd-tool {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--cd-muted);
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.cd-nav .icon {
+  width: 11px;
+  height: 11px;
+}
+
+.cd-tool .icon {
+  width: 12px;
+  height: 12px;
+}
+
+.cd-nav:hover,
+.cd-tool:hover {
+  background: var(--cd-hover);
+  color: var(--cd-ink);
+}
+
+.cd-tool.on {
+  background: var(--cd-accent-soft);
+  color: var(--cd-accent);
+}
+
+.cd-tool.close:hover {
+  background: rgba(221, 90, 81, 0.14);
+  color: var(--cd-danger);
+}
+
+/* ---------- 月历 ---------- */
+
+.cd-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  flex: 0 0 auto;
+  padding: 3px 0 1px;
+  color: var(--cd-faint);
+  font-size: 9.5px;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+.cd-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+  gap: 3px;
+  flex: 1;
+  min-height: 0;
+}
+
+.cd-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 140ms ease, transform 140ms ease;
+}
+
+.cd-cell:hover {
+  background: var(--cd-hover);
+}
+
+.cd-daynum {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cd-cell.is-outside {
+  opacity: 0.36;
+}
+
+/* 节假日与调休上班日的底色，故意做得比主窗口更淡。 */
+.cd-cell.is-holiday {
+  background: rgba(224, 86, 140, 0.1);
+}
+
+.cd-cell.is-makeup {
+  background: rgba(201, 138, 43, 0.11);
+}
+
+.cd-cell.is-today .cd-daynum {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 7px;
+  background: var(--cd-accent);
+  color: #fff;
+}
+
+[data-theme="dark"] .cd-cell.is-today .cd-daynum {
+  color: #12141f;
+}
+
+.cd-marks {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 4px;
+}
+
+.cd-mark {
+  display: block;
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+}
+
+.cd-mark.record {
+  background: var(--cd-accent);
+}
+
+.cd-mark.task {
+  background: var(--cd-amber);
+}
+
+/* ---------- 底部提示 ---------- */
+
+.cd-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding-top: 4px;
+  color: var(--cd-faint);
+  font-size: 9.5px;
+  white-space: nowrap;
+}
+
+.cd-foot span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cd-foot em {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 穿透中把内容压暗，提示当前不可直接操作。 */
+.cd.is-through .cd-weekdays,
+.cd.is-through .cd-grid,
+.cd.is-through .cd-foot {
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cd-cell {
+    transition: none;
+  }
+}

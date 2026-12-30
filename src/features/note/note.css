@@ -1,0 +1,1110 @@
+/* miMoon 便签窗口：液态玻璃外壳与四套皮肤。 */
+
+body[data-kind="note"] {
+  background: transparent;
+  color-scheme: light;
+  overflow: hidden;
+}
+
+[data-theme="dark"] body[data-kind="note"] {
+  color-scheme: dark;
+}
+
+.note-window {
+  --note-pad: 0px;
+  --note-head-h: 56px;
+  --note-opacity: 0.94;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  padding: var(--note-pad);
+  color: var(--note-ink);
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.note-window *,
+.note-window *::before,
+.note-window *::after {
+  box-sizing: border-box;
+}
+
+.note-window :focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--note-accent) 62%, transparent);
+  outline-offset: 1px;
+}
+
+/* 皮肤变量：被便签窗口、设置页预览与皮肤色块共用。 */
+.note-skin[data-skin="glass"] {
+  --note-ink: #16203a;
+  --note-muted: rgba(28, 40, 70, 0.64);
+  --note-faint: rgba(28, 40, 70, 0.44);
+  --note-line: rgba(88, 112, 165, 0.22);
+  --note-border: rgba(255, 255, 255, 0.72);
+  --note-hover: rgba(255, 255, 255, 0.55);
+  --note-chip: rgba(255, 255, 255, 0.42);
+  --note-chip-strong: rgba(255, 255, 255, 0.72);
+  --note-card: rgba(255, 255, 255, 0.4);
+  --note-card-hover: rgba(255, 255, 255, 0.56);
+  --note-card-line: rgba(255, 255, 255, 0.6);
+  --note-card-shine: rgba(255, 255, 255, 0.72);
+  --note-card-shadow: rgba(40, 58, 112, 0.5);
+  --note-accent: #6257e8;
+  --note-accent-soft: rgba(98, 87, 232, 0.13);
+  --note-danger: #d0564d;
+  --note-danger-soft: rgba(208, 86, 77, 0.14);
+  --note-doing: #cf8a2d;
+  --note-done: #2b9a64;
+  --note-scroll: rgba(70, 92, 140, 0.32);
+  --note-bg:
+    radial-gradient(128% 96% at 6% -14%, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0) 54%),
+    radial-gradient(92% 74% at 104% -8%, rgba(164, 203, 255, 0.78), rgba(164, 203, 255, 0) 64%),
+    radial-gradient(110% 86% at -10% 106%, rgba(255, 190, 229, 0.66), rgba(255, 190, 229, 0) 62%),
+    radial-gradient(86% 86% at 106% 106%, rgba(158, 255, 232, 0.6), rgba(158, 255, 232, 0) 60%),
+    linear-gradient(152deg, rgba(255, 255, 255, 0.74), rgba(214, 229, 255, 0.52) 52%, rgba(234, 242, 255, 0.64));
+  --note-inset:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.note-skin[data-skin="frost"] {
+  --note-ink: #1c2436;
+  --note-muted: rgba(34, 44, 64, 0.6);
+  --note-faint: rgba(34, 44, 64, 0.4);
+  --note-line: rgba(66, 84, 120, 0.16);
+  --note-border: rgba(255, 255, 255, 0.9);
+  --note-hover: rgba(226, 234, 248, 0.8);
+  --note-chip: rgba(232, 238, 250, 0.72);
+  --note-chip-strong: rgba(240, 244, 252, 0.92);
+  --note-card: rgba(255, 255, 255, 0.62);
+  --note-card-hover: rgba(255, 255, 255, 0.82);
+  --note-card-line: rgba(255, 255, 255, 0.8);
+  --note-card-shine: rgba(255, 255, 255, 0.95);
+  --note-card-shadow: rgba(46, 62, 102, 0.34);
+  --note-accent: #4b6fd8;
+  --note-accent-soft: rgba(75, 111, 216, 0.12);
+  --note-danger: #c6554d;
+  --note-danger-soft: rgba(198, 85, 77, 0.12);
+  --note-doing: #b9822f;
+  --note-done: #2b8f60;
+  --note-scroll: rgba(80, 100, 140, 0.3);
+  --note-bg: linear-gradient(
+    158deg,
+    rgba(255, 255, 255, 0.96),
+    rgba(234, 240, 250, 0.94) 58%,
+    rgba(244, 247, 253, 0.95)
+  );
+  --note-inset:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+
+.note-skin[data-skin="midnight"] {
+  --note-ink: #eef2ff;
+  --note-muted: rgba(214, 224, 255, 0.66);
+  --note-faint: rgba(196, 208, 242, 0.44);
+  --note-line: rgba(150, 176, 255, 0.2);
+  --note-border: rgba(170, 190, 255, 0.26);
+  --note-hover: rgba(140, 165, 255, 0.16);
+  --note-chip: rgba(130, 156, 240, 0.16);
+  --note-chip-strong: rgba(150, 174, 255, 0.26);
+  --note-card: rgba(120, 146, 235, 0.12);
+  --note-card-hover: rgba(134, 160, 245, 0.2);
+  --note-card-line: rgba(160, 186, 255, 0.18);
+  --note-card-shine: rgba(190, 210, 255, 0.16);
+  --note-card-shadow: rgba(0, 0, 0, 0.7);
+  --note-accent: #9d8cff;
+  --note-accent-soft: rgba(157, 140, 255, 0.18);
+  --note-danger: #ff8b80;
+  --note-danger-soft: rgba(255, 139, 128, 0.14);
+  --note-doing: #ffbd6b;
+  --note-done: #5fd39c;
+  --note-scroll: rgba(170, 190, 255, 0.3);
+  --note-bg:
+    radial-gradient(120% 90% at 4% -12%, rgba(118, 142, 255, 0.4), rgba(118, 142, 255, 0) 58%),
+    radial-gradient(84% 66% at 104% -4%, rgba(64, 210, 202, 0.2), rgba(64, 210, 202, 0) 62%),
+    radial-gradient(100% 80% at -8% 108%, rgba(190, 96, 220, 0.24), rgba(190, 96, 220, 0) 60%),
+    linear-gradient(158deg, rgba(23, 29, 52, 0.93), rgba(11, 14, 28, 0.95));
+  --note-inset:
+    inset 0 1px 0 rgba(190, 208, 255, 0.24),
+    inset 0 0 0 1px rgba(160, 185, 255, 0.1);
+  color-scheme: dark;
+}
+
+.note-skin[data-skin="paper"] {
+  --note-ink: #3b2f22;
+  --note-muted: rgba(74, 58, 42, 0.66);
+  --note-faint: rgba(74, 58, 42, 0.44);
+  --note-line: rgba(150, 116, 76, 0.22);
+  --note-border: rgba(255, 252, 244, 0.9);
+  --note-hover: rgba(255, 248, 232, 0.9);
+  --note-chip: rgba(255, 250, 238, 0.66);
+  --note-chip-strong: rgba(255, 252, 244, 0.92);
+  --note-card: rgba(255, 253, 246, 0.58);
+  --note-card-hover: rgba(255, 255, 250, 0.76);
+  --note-card-line: rgba(214, 190, 155, 0.46);
+  --note-card-shine: rgba(255, 255, 255, 0.92);
+  --note-card-shadow: rgba(120, 92, 60, 0.32);
+  --note-accent: #a9763f;
+  --note-accent-soft: rgba(169, 118, 63, 0.13);
+  --note-danger: #b65a45;
+  --note-danger-soft: rgba(182, 90, 69, 0.12);
+  --note-doing: #b07d2a;
+  --note-done: #4f8a5b;
+  --note-scroll: rgba(140, 110, 76, 0.34);
+  --note-bg:
+    repeating-linear-gradient(0deg, rgba(180, 150, 108, 0.045) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 90% at 4% -10%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 52%),
+    linear-gradient(162deg, rgba(255, 250, 238, 0.97), rgba(249, 236, 214, 0.96));
+  --note-inset:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 0 0 1px rgba(255, 250, 240, 0.5);
+}
+
+/* 外壳：无外阴影，窗口尺寸即便签尺寸，只在边缘保留玻璃内高光。 */
+.note-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--note-border);
+  border-radius: 24px;
+  background: var(--note-bg);
+  box-shadow: var(--note-inset);
+  color: var(--note-ink);
+  opacity: var(--note-opacity);
+  transition: opacity 220ms ease, border-radius 240ms ease;
+  isolation: isolate;
+}
+
+.note-shell.is-collapsed {
+  border-radius: 20px;
+}
+
+/* 液态玻璃：顶部高光 + 缓慢扫过的高光带。 */
+.note-skin[data-skin="glass"] .note-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0) 30%),
+    radial-gradient(100% 42% at 50% -16%, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0) 72%);
+  pointer-events: none;
+}
+
+.note-skin[data-skin="glass"] .note-shell::after {
+  content: "";
+  position: absolute;
+  inset: -60% -32%;
+  z-index: 1;
+  background: linear-gradient(
+    112deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.42) 48%,
+    rgba(255, 255, 255, 0.06) 55%,
+    transparent 61%
+  );
+  transform: rotate(6deg) translateX(-14%);
+  opacity: 0.7;
+  pointer-events: none;
+  animation: note-sheen 16s ease-in-out infinite;
+}
+
+.note-skin[data-skin="frost"] .note-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 26%),
+    radial-gradient(rgba(120, 140, 175, 0.13) 0.5px, transparent 0.6px);
+  background-size: auto, 4px 4px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.note-skin[data-skin="midnight"] .note-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background:
+    linear-gradient(160deg, rgba(190, 208, 255, 0.16), rgba(190, 208, 255, 0) 24%),
+    radial-gradient(90% 40% at 50% -14%, rgba(140, 170, 255, 0.22), rgba(140, 170, 255, 0) 70%);
+  pointer-events: none;
+}
+
+.note-skin[data-skin="paper"] .note-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: radial-gradient(
+    62% 30% at 50% -8%,
+    rgba(255, 255, 255, 0.7),
+    rgba(255, 255, 255, 0) 70%
+  );
+  pointer-events: none;
+}
+
+/* 标题栏：拖动窗口，右侧是收起 / 置顶 / 穿透 / 关闭。 */
+.note-head {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 var(--note-head-h);
+  height: var(--note-head-h);
+  padding: 0 8px 0 16px;
+  -webkit-app-region: drag;
+}
+
+.note-head::after {
+  content: "";
+  position: absolute;
+  inset: auto 14px 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--note-line), transparent);
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+
+.note-shell.is-collapsed .note-head::after {
+  opacity: 0;
+}
+
+.note-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.note-orb {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  border-radius: 50%;
+  background:
+    radial-gradient(120% 120% at 30% 22%, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.1) 46%),
+    radial-gradient(
+      140% 140% at 78% 92%,
+      rgba(104, 128, 255, 0.92),
+      rgba(90, 208, 255, 0.55) 60%,
+      rgba(255, 255, 255, 0.2)
+    );
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+    0 6px 12px -6px rgba(50, 70, 140, 0.55);
+}
+
+.note-orb::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  width: 8px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  filter: blur(0.5px);
+  transform: rotate(-22deg);
+}
+
+.note-brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.note-brand-copy b {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.note-brand-copy small {
+  overflow: hidden;
+  color: var(--note-muted);
+  font-size: 9.5px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+  -webkit-app-region: no-drag;
+}
+
+.note-tool {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--note-muted);
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.note-tool .icon {
+  width: 13px;
+  height: 13px;
+}
+
+.note-tool:hover {
+  background: var(--note-hover);
+  color: var(--note-ink);
+}
+
+.note-tool:active {
+  transform: scale(0.94);
+}
+
+.note-tool.on {
+  background: var(--note-accent-soft);
+  color: var(--note-accent);
+}
+
+.note-tool--pin:not(.on) .icon {
+  opacity: 0.6;
+  transform: rotate(24deg);
+}
+
+.note-tool.close:hover {
+  background: var(--note-danger-soft);
+  color: var(--note-danger);
+}
+
+/* 穿透提醒。 */
+.note-through {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  margin: 0 12px 8px;
+  padding: 5px 9px;
+  border-radius: 9px;
+  background: rgba(214, 148, 42, 0.16);
+  color: #96650f;
+  font-size: 9.5px;
+  line-height: 1.4;
+}
+
+.note-skin[data-skin="midnight"] .note-through {
+  background: rgba(255, 190, 90, 0.16);
+  color: #ffcf8a;
+}
+
+.note-through-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: note-pulse 1.6s ease-in-out infinite;
+}
+
+/* 内容区。 */
+.note-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0 10px 10px;
+  -webkit-app-region: no-drag;
+  animation: note-body-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.note-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 4px 4px 6px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--note-scroll) transparent;
+}
+
+.note-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.note-list::-webkit-scrollbar-thumb {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--note-scroll);
+  background-clip: padding-box;
+}
+
+.note-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 快捷创建任务表单。 */
+.note-composer {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 7px;
+  margin: 2px 4px 8px;
+  padding: 9px 10px 10px;
+  border: 1px solid var(--note-card-line);
+  border-radius: 14px;
+  background: var(--note-card);
+  box-shadow: inset 0 1px 0 var(--note-card-shine);
+  animation: note-picker-in 160ms ease;
+}
+
+.note-composer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.note-composer-head b {
+  color: var(--note-ink);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.note-composer-close {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--note-faint);
+  cursor: pointer;
+}
+
+.note-composer-close:hover {
+  background: var(--note-hover);
+  color: var(--note-ink);
+}
+
+.note-composer-close .icon {
+  width: 10px;
+  height: 10px;
+}
+
+.note-composer-input {
+  width: 100%;
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid var(--note-line);
+  border-radius: 8px;
+  background: var(--note-chip);
+  color: var(--note-ink);
+  font: inherit;
+  font-size: 12px;
+  outline: 0;
+  user-select: text;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.note-composer-input::placeholder {
+  color: var(--note-faint);
+}
+
+.note-composer-input:focus {
+  border-color: color-mix(in srgb, var(--note-accent) 45%, transparent);
+  background: var(--note-chip-strong);
+}
+
+.note-composer-input:focus-visible {
+  outline: 0;
+}
+
+.note-composer-input:disabled {
+  opacity: 0.6;
+}
+
+.note-composer-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.note-composer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--note-chip);
+  color: var(--note-muted);
+  font: inherit;
+  font-size: 9.5px;
+  cursor: pointer;
+  transition: background 130ms ease, color 130ms ease;
+}
+
+.note-composer-pill > i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--col-accent, var(--note-accent));
+}
+
+.note-composer-pill:hover {
+  background: var(--note-chip-strong);
+  color: var(--note-ink);
+}
+
+.note-composer-pill.active {
+  background: color-mix(
+    in srgb,
+    var(--col-accent, var(--note-accent)) 16%,
+    transparent
+  );
+  color: color-mix(
+    in srgb,
+    var(--col-accent, var(--note-accent)) 88%,
+    var(--note-ink)
+  );
+}
+
+.note-composer-error {
+  margin: 0;
+  color: var(--note-danger);
+  font-size: 9.5px;
+  line-height: 1.4;
+}
+
+.note-composer-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.note-composer-hint {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--note-faint);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-composer-cancel {
+  flex: 0 0 auto;
+  height: 24px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--note-chip);
+  color: var(--note-muted);
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.note-composer-cancel:hover {
+  background: var(--note-chip-strong);
+  color: var(--note-ink);
+}
+
+.note-composer-submit {
+  flex: 0 0 auto;
+  height: 24px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--note-accent);
+  color: #fff;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 140ms ease, transform 120ms ease;
+}
+
+.note-composer-submit:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.note-composer-submit:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.note-composer-submit:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.note-task {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 10px 11px 9px;
+  border: 1px solid var(--note-card-line);
+  border-radius: 16px;
+  background: var(--note-card);
+  box-shadow:
+    inset 0 1px 0 var(--note-card-shine),
+    0 10px 20px -20px var(--note-card-shadow);
+  transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.note-task:hover {
+  background: var(--note-card-hover);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 var(--note-card-shine),
+    0 14px 26px -22px var(--note-card-shadow);
+}
+
+.note-task.is-focus {
+  animation: note-focus 1.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.note-task-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.note-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: calc(100% - 26px);
+  height: 20px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--note-chip);
+  color: var(--note-muted);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.note-status > i {
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border-radius: 50%;
+  background: var(--col-accent, var(--note-accent));
+  box-shadow: 0 0 6px color-mix(in srgb, var(--col-accent, var(--note-accent)) 60%, transparent);
+}
+
+.note-status > span:not(.icon) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-status-caret {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  opacity: 0.5;
+}
+
+.note-status:hover,
+.note-status.open {
+  background: var(--note-chip-strong);
+  color: var(--note-ink);
+}
+
+.note-unpin {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--note-faint);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.note-task:hover .note-unpin,
+.note-unpin:focus-visible {
+  opacity: 1;
+}
+
+.note-unpin:hover {
+  background: var(--note-danger-soft);
+  color: var(--note-danger);
+}
+
+.note-unpin .icon {
+  width: 11px;
+  height: 11px;
+}
+
+.note-task-title {
+  display: -webkit-box;
+  margin: 7px 0 0;
+  overflow: hidden;
+  color: var(--note-ink);
+  font-size: 12.5px;
+  font-weight: 620;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  transition: color 140ms ease;
+}
+
+.note-task-title:hover {
+  color: var(--note-accent);
+}
+
+.note-task-preview {
+  margin: 3px 0 0;
+  overflow: hidden;
+  color: var(--note-muted);
+  font-size: 10.5px;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-subtasks {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 8px 0 0;
+  padding: 7px 0 0;
+  border-top: 1px dashed var(--note-line);
+  list-style: none;
+}
+
+.note-subtask {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.note-subtask-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--note-muted);
+  font-size: 10.5px;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-subtask.is-done .note-subtask-title {
+  color: var(--note-faint);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.note-subtask-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  height: 17px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--note-chip);
+  color: var(--note-muted);
+  font-size: 9px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.note-subtask-state > i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.note-subtask-state:hover {
+  background: var(--note-chip-strong);
+  color: var(--note-ink);
+}
+
+.note-subtask-state.is-doing {
+  background: color-mix(in srgb, var(--note-doing) 15%, transparent);
+  color: var(--note-doing);
+}
+
+.note-subtask-state.is-done {
+  background: color-mix(in srgb, var(--note-done) 15%, transparent);
+  color: var(--note-done);
+}
+
+.note-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--note-line);
+  animation: note-picker-in 150ms ease;
+}
+
+.note-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--note-chip);
+  color: var(--note-muted);
+  font-size: 9.5px;
+  cursor: pointer;
+  transition: background 130ms ease, color 130ms ease;
+}
+
+.note-status-pill > i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--col-accent, var(--note-accent));
+}
+
+.note-status-pill:hover {
+  background: var(--note-chip-strong);
+  color: var(--note-ink);
+}
+
+.note-status-pill.active {
+  background: color-mix(in srgb, var(--col-accent, var(--note-accent)) 16%, transparent);
+  color: color-mix(in srgb, var(--col-accent, var(--note-accent)) 88%, var(--note-ink));
+}
+
+.note-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 4px 6px 0;
+}
+
+.note-foot-hint {
+  overflow: hidden;
+  color: var(--note-faint);
+  font-size: 9px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-link {
+  flex: 0 0 auto;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--note-accent);
+  font-size: 10px;
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+
+.note-link:hover {
+  background: var(--note-accent-soft);
+}
+
+/* 空状态与加载错误。 */
+.note-empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 18px 20px 26px;
+  text-align: center;
+}
+
+.note-empty-mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 4px;
+  border-radius: 14px;
+  background: var(--note-chip);
+  box-shadow: inset 0 1px 0 var(--note-card-shine);
+  color: var(--note-accent);
+}
+
+.note-empty-mark .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.note-empty b {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.note-empty p {
+  max-width: 210px;
+  margin: 0;
+  color: var(--note-muted);
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+.note-state {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  padding: 20px;
+  color: var(--note-muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.note-state p {
+  margin: 0 0 6px;
+}
+
+.note-toast {
+  position: absolute;
+  bottom: 44px;
+  left: 50%;
+  z-index: 9;
+  padding: 6px 12px;
+  border-radius: 9px;
+  background: rgba(24, 30, 48, 0.84);
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 10px;
+  line-height: 1.4;
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: note-toast-in 180ms ease;
+}
+
+@keyframes note-sheen {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: rotate(6deg) translateX(-16%);
+  }
+  50% {
+    opacity: 0.85;
+    transform: rotate(6deg) translateX(16%);
+  }
+}
+
+@keyframes note-body-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes note-picker-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes note-focus {
+  0% {
+    box-shadow:
+      0 0 0 2px color-mix(in srgb, var(--note-accent) 58%, transparent),
+      inset 0 1px 0 var(--note-card-shine);
+  }
+  100% {
+    box-shadow:
+      0 0 0 0 color-mix(in srgb, var(--note-accent) 0%, transparent),
+      inset 0 1px 0 var(--note-card-shine);
+  }
+}
+
+@keyframes note-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.32;
+  }
+}
+
+@keyframes note-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note-shell *,
+  .note-shell *::before,
+  .note-shell *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

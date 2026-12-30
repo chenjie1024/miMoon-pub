@@ -1,0 +1,21 @@
+/* 桌面球与截图「看一看」都用 300 × 300 的眼睛坐标。 */
+.ball-scan {
+  --scan-x: 12%;
+  --scan-duration: 700ms;
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+.ball-scan[data-level="quiet"] { --scan-x: 6%; --scan-duration: 1050ms; }
+.ball-scan[data-level="lively"] { --scan-x: 15%; --scan-duration: 540ms; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ball-scan { animation: ball-read var(--scan-duration) ease-in-out infinite; }
+}
+
+@keyframes ball-read {
+  0%, 100% { transform: translateX(0); }
+  17%, 28% { transform: translateX(calc(-1 * var(--scan-x))) scaleY(.87); }
+  58%, 72% { transform: translate(var(--scan-x), 2%) scaleY(1.04); }
+  89% { transform: translateY(3%) scaleY(.82); }
+}

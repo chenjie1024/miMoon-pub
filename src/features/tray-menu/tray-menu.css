@@ -1,0 +1,551 @@
+/* 托盘菜单：自绘紧凑列表，避免原生菜单左侧的图标 / 勾选留白。 */
+
+body[data-kind="tray-menu"] {
+  background: transparent;
+  overflow: hidden;
+}
+
+.tray-menu {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  color: var(--menu-ink);
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  font-size: 12px;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.tray-menu *,
+.tray-menu *::before,
+.tray-menu *::after {
+  box-sizing: border-box;
+}
+
+.tray-menu-panel {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  width: 224px;
+  padding: 6px;
+  border: 1px solid var(--menu-border);
+  border-radius: 13px;
+  background: var(--menu-bg);
+  box-shadow: var(--menu-shadow);
+  outline: 0;
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  animation: tray-menu-in 130ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tray-menu.placement-top .tray-menu-panel {
+  top: 16px;
+  bottom: auto;
+}
+
+.tray-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+  flex: 0 0 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 110ms ease, color 110ms ease;
+}
+
+.tray-item:hover,
+.tray-item:focus-visible {
+  background: var(--accent-soft);
+  color: var(--accent);
+  outline: 0;
+}
+
+.tray-item:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.tray-item:disabled:hover {
+  background: transparent;
+  color: inherit;
+}
+
+.tray-item:active:not(:disabled) {
+  background: var(--panel-active);
+}
+
+.tray-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tray-meta {
+  margin-left: auto;
+  color: var(--panel-faint);
+  font-size: 10px;
+  font-style: normal;
+  line-height: 1;
+}
+
+.tray-pure-state {
+  transition: color 110ms ease;
+}
+
+.tray-pure-state.on {
+  color: var(--accent);
+}
+
+.tray-arrow {
+  margin-left: auto;
+  color: var(--panel-faint);
+  font-size: 14px;
+  line-height: 1;
+  transition: transform 130ms ease;
+}
+
+.tray-item--sub.open .tray-arrow {
+  transform: rotate(90deg);
+}
+
+.tray-sep {
+  height: 1px;
+  margin: 5px 8px;
+  background: var(--panel-line);
+}
+
+.tray-item--danger {
+  color: var(--danger);
+}
+
+.tray-item--danger:hover,
+.tray-item--danger:focus-visible {
+  background: rgba(228, 87, 74, 0.12);
+  color: var(--danger);
+}
+
+.tray-menu-flyout {
+  position: absolute;
+  top: 36px;
+  right: calc(100% + 8px);
+  display: flex;
+  flex-direction: column;
+  width: 180px;
+  padding: 6px;
+  border: 1px solid var(--menu-border);
+  border-radius: 13px;
+  background: var(--menu-bg);
+  box-shadow: var(--menu-shadow);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  animation: tray-submenu-in 120ms ease;
+}
+
+/* 从一级入口横向移到子菜单时保持悬停，不触发收起。 */
+.tray-menu-flyout::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -8px;
+  width: 8px;
+  height: 100%;
+}
+
+.tray-item--nested {
+  height: 30px;
+  flex: 0 0 30px;
+  font-size: 12px;
+  color: inherit;
+}
+
+.tray-item--nested:hover,
+.tray-item--nested:focus-visible {
+  color: var(--accent);
+}
+
+.tray-sep--nested {
+  margin-right: 8px;
+  margin-left: 8px;
+}
+
+.tray-network-status {
+  color: var(--panel-muted);
+  font-size: 11px;
+}
+
+.tray-network-status.running::before {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 5px 1px 0;
+  border-radius: 50%;
+  background: var(--mi-toggle-on);
+  content: "";
+}
+
+.tray-network-status + .tray-arrow {
+  margin-left: 0;
+}
+
+/* 与主菜单共用窗口高度，订阅再多也只滚动列表。 */
+.tray-network {
+  top: 0;
+  max-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.tray-network::-webkit-scrollbar {
+  width: 5px;
+}
+
+.tray-network::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: var(--panel-faint);
+}
+
+.tray-network .mi-toggle {
+  --mi-toggle-size: 28px;
+  margin-left: auto;
+  pointer-events: none;
+}
+
+.tray-network [aria-checked="true"] .mi-toggle {
+  background: var(--mi-toggle-on);
+}
+
+.tray-network [aria-checked="true"] .mi-toggle::before {
+  left: 50%;
+  background: var(--mi-toggle-on-knob);
+}
+
+.tray-network-hint,
+.tray-network-caption,
+.tray-network-error {
+  margin: 1px 10px 3px;
+  color: var(--panel-muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.tray-network-error {
+  color: var(--danger);
+}
+
+.tray-tun-retry {
+  height: 22px;
+  flex-basis: 22px;
+  color: var(--accent);
+  font-size: 11px;
+}
+
+.tray-modes {
+  display: flex;
+  gap: 2px;
+  margin: 2px 5px 5px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--panel-field);
+}
+
+.tray-modes .tray-item {
+  flex: 1;
+  justify-content: center;
+  height: 24px;
+  padding: 0;
+  font-size: 11.5px;
+}
+
+.tray-modes [aria-checked="true"] {
+  color: var(--accent);
+  font-weight: 600;
+  background: var(--menu-bg);
+  box-shadow: 0 1px 3px rgba(20, 25, 40, 0.1);
+}
+
+.tray-network .tray-item:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.tray-profile-trigger,
+.tray-node-summary,
+.tray-group-item {
+  gap: 5px;
+}
+
+.tray-profile-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-left: auto;
+  overflow: hidden;
+  color: var(--panel-muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tray-profile-trigger .tray-arrow,
+.tray-node-summary .tray-arrow,
+.tray-group-item .tray-arrow {
+  flex: 0 0 auto;
+  margin-left: 0;
+}
+
+.tray-profile-trigger.open,
+.tray-node-summary.open,
+.tray-group-item.open {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.tray-dashboard {
+  justify-content: space-between;
+}
+
+/* 二级菜单与一级网络菜单并列挂在面板下，避免被网络菜单的纵向滚动容器裁剪。 */
+.tray-subflyout {
+  top: 0;
+  right: calc(100% + 196px);
+  max-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.tray-subflyout::-webkit-scrollbar {
+  width: 5px;
+}
+
+.tray-subflyout::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: var(--panel-faint);
+}
+
+.tray-sub-caption {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 2px 10px 4px;
+  color: var(--panel-muted);
+  font-size: 11px;
+}
+
+.tray-sub-caption .tray-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.tray-sub-caption .tray-meta {
+  flex: 0 1 auto;
+  max-width: 88px;
+  margin-left: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tray-profile-flyout .tray-item {
+  gap: 5px;
+  height: 27px;
+  flex-basis: 27px;
+  font-size: 11.5px;
+}
+
+.tray-profile-flyout .tray-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.tray-profile-flyout .tray-sub-check {
+  flex: 0 0 auto;
+  color: var(--accent);
+  font-size: 11px;
+}
+
+.tray-profile-flyout [aria-checked="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* 托盘节点快切：一级只展示代理组，节点在独立的二级菜单中滚动查看。 */
+.tray-quick-nodes {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-top: 3px;
+}
+
+.tray-node-summary {
+  height: 29px;
+  flex-basis: 29px;
+}
+
+.tray-node-summary-label {
+  flex: 0 0 auto;
+}
+
+.tray-node-summary-value {
+  flex: 1;
+  min-width: 0;
+  color: var(--panel-muted);
+  font-size: 11px;
+  text-align: right;
+}
+
+.tray-group-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0 1px;
+}
+
+.tray-group-item {
+  height: 27px;
+  flex-basis: 27px;
+  font-size: 11.5px;
+}
+
+.tray-group-item .tray-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.tray-group-current {
+  flex: 0 1 auto;
+  max-width: 78px;
+  overflow: hidden;
+  color: var(--panel-faint);
+  font-size: 10px;
+  font-style: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tray-node-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0 1px;
+}
+
+.tray-node-item {
+  gap: 5px;
+  height: 27px;
+  flex-basis: 27px;
+  font-size: 11.5px;
+}
+
+.tray-node-item .tray-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.tray-node-item[aria-checked="true"] {
+  opacity: 1;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.tray-node-item[aria-checked="true"]:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tray-node-star {
+  flex: 0 0 auto;
+  color: var(--warn, #b9893d);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.tray-node-recent {
+  flex: 0 0 auto;
+  padding: 2px 4px;
+  border-radius: 4px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-size: 9px;
+  line-height: 1;
+}
+
+.tray-node-delay {
+  flex: 0 0 auto;
+  margin-left: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.tray-node-current {
+  flex: 0 0 auto;
+  color: var(--accent);
+  font-size: 11px;
+}
+
+.tray-node-refresh,
+.tray-node-more {
+  justify-content: flex-start;
+}
+
+.tray-node-refresh .tray-label,
+.tray-node-more .tray-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.tray-node-more .tray-arrow {
+  flex: 0 0 auto;
+  margin-left: 0;
+  font-size: 12px;
+}
+
+@keyframes tray-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tray-submenu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tray-menu-panel,
+  .tray-menu-flyout {
+    animation-duration: 0.001ms !important;
+  }
+
+  .tray-item,
+  .tray-arrow {
+    transition-duration: 0.001ms !important;
+  }
+}

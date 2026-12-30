@@ -1,0 +1,313 @@
+/* 安装窗口：520×620 卡片，放在 560×660 的透明窗口里。 */
+
+body[data-kind="setup"] .setup-card {
+  width: 520px;
+  height: 620px;
+}
+
+.setup-preview {
+  margin: 0 24px 8px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--panel-ink);
+  font-size: 10.5px;
+}
+
+.setup-statement {
+  flex: 1;
+  min-height: 180px;
+  max-height: 268px;
+  margin: 0;
+  padding: 14px 16px;
+  overflow-y: auto;
+  border-radius: 14px;
+  border: 1px solid var(--panel-line);
+  background: var(--panel-field);
+  color: var(--panel-ink);
+  font-family: inherit;
+  font-size: 11.5px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  user-select: text;
+}
+
+.setup-statement::-webkit-scrollbar {
+  width: 3px;
+}
+
+.setup-statement::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--panel-line);
+}
+
+.setup-agree {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 2px;
+  cursor: pointer;
+  color: var(--panel-ink);
+  font-size: 12px;
+}
+
+.setup-agree input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.setup-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.setup-label {
+  color: var(--panel-muted);
+  font-size: 11px;
+}
+
+.setup-dir {
+  display: flex;
+  gap: 8px;
+}
+
+.setup-dir input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--panel-line);
+  background: var(--panel-field);
+  color: var(--panel-ink);
+  font-size: 11.5px;
+  user-select: text;
+}
+
+.setup-dir input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* 可用磁盘：点击把当前路径的盘符换掉，避免手输盘符出错。 */
+.setup-drives {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.setup-drive {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--panel-line);
+  background: var(--panel-field);
+  color: var(--panel-muted);
+  font: inherit;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+.setup-drive b {
+  color: var(--panel-ink);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.setup-drive:hover {
+  border-color: var(--accent);
+}
+
+.setup-drive.active {
+  border-color: var(--accent);
+  color: var(--panel-ink);
+}
+
+.setup-drive.active b {
+  color: var(--accent);
+}
+
+.setup-disk {
+  display: flex;
+  justify-content: space-between;
+  color: var(--panel-faint);
+  font-size: 10.5px;
+}
+
+.setup-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--panel-line);
+  background: var(--panel-field);
+}
+
+.setup-option-text b {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.setup-option-text span {
+  display: block;
+  margin-top: 2px;
+  color: var(--panel-muted);
+  font-size: 10.5px;
+}
+
+.setup-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--panel-field);
+  overflow: hidden;
+}
+
+.setup-progress i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 220ms ease;
+}
+
+.setup-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--panel-muted);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.setup-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 2px 0;
+}
+
+.setup-step-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--panel-faint);
+  font-size: 11px;
+}
+
+.setup-step-row i {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--panel-line);
+  font-style: normal;
+  font-size: 9px;
+}
+
+.setup-step-row.active {
+  color: var(--panel-ink);
+}
+
+.setup-step-row.active i {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.setup-step-row.done i {
+  border-color: transparent;
+  background: var(--panel-active);
+  color: var(--panel-ink);
+}
+
+.setup-done {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 18px 8px;
+}
+
+.setup-done-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.setup-done-icon.error {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+}
+
+.setup-done-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.setup-done h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.setup-done p {
+  margin: 0;
+  max-width: 390px;
+  color: var(--panel-muted);
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+
+.setup-warnings {
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--panel-muted);
+  font-size: 10.5px;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.setup-maintain-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--panel-line);
+  background: var(--panel-field);
+  font-size: 11.5px;
+}
+
+.setup-maintain-list div {
+  display: flex;
+  gap: 12px;
+}
+
+.setup-maintain-list dt {
+  width: 64px;
+  flex: 0 0 64px;
+  color: var(--panel-muted);
+}
+
+.setup-maintain-list dd {
+  margin: 0;
+  min-width: 0;
+  word-break: break-all;
+  user-select: text;
+}

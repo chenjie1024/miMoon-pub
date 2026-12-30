@@ -1,0 +1,550 @@
+/* 日历简要面板：胶囊的日期芯片展开的小卡片。
+   顶部是今天与最近节日，正文按「今天 / 接下来」列日程，底部可快速新建或打开完整日历。 */
+
+body[data-kind="calendar-brief"] {
+  background: transparent;
+  overflow: hidden;
+}
+
+.cb-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.cb-card {
+  --cb-accent: #6253d9;
+  --cb-muted: color-mix(in srgb, currentColor 70%, transparent);
+  --cb-divider: color-mix(in srgb, currentColor 10%, transparent);
+  position: absolute;
+  inset: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 15px;
+  overflow: hidden;
+  border: 1px solid var(--cb-rim, rgba(255, 255, 255, 0.62));
+  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    var(--cb-top, #ffffff) 0%,
+    var(--cb-mid, #efedf8) 55%,
+    var(--cb-bottom, #cfc9e4) 100%
+  );
+  color: var(--cb-ink, #1b1b22);
+  box-shadow:
+    0 8px 22px rgba(28, 22, 62, 0.24),
+    0 2px 6px rgba(28, 22, 62, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  font-family: "Segoe UI Variable Display", "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  animation: cb-in 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cb-stage.above .cb-card {
+  animation-name: cb-in-up;
+}
+
+@keyframes cb-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cb-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.cb-card button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 130ms ease, filter 150ms ease, scale 150ms ease-out;
+}
+.cb-card button:active { scale: .96; }
+.cb-card button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+
+.cb-head, .cb-today, .cb-tags, .cb-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cb-head { min-height: 29px; }
+.cb-today { align-items: baseline; white-space: nowrap; }
+.cb-today b { font-size: 19px; line-height: 1.2; }
+.cb-today span { font-size: 12px; color: var(--cb-muted); }
+
+.cb-holiday {
+  margin-left: auto;
+  padding: 4px 7px;
+  border-radius: 8px;
+  background: color-mix(in srgb, #fa9254 14%, transparent);
+  color: color-mix(in srgb, #dc6a22 54%, var(--surface-ink, var(--cb-ink)));
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cb-holiday.unknown { background: transparent; color: var(--cb-muted); padding: 0; }
+.cb-holiday.during { background: #e85c711c; color: color-mix(in srgb, #ec405e 55%, var(--surface-ink, var(--cb-ink))); }
+
+.cb-head .cb-close {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 17px;
+  line-height: 1;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+.cb-today + .cb-close { margin-left: auto; }
+
+.cb-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--cb-divider);
+}
+.cb-week button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  height: 61px;
+  border-radius: 14px;
+  font-size: 11px;
+}
+.cb-week span { opacity: .76; }
+.cb-week b { font-size: 14px; line-height: 18px; }
+.cb-week button[aria-current] {
+  color: white;
+  background: linear-gradient(150deg, #826dff, var(--cb-accent) 75%);
+  box-shadow: 0 4px 10px -4px #5440d787;
+}
+.cb-week i { width: 4px; height: 4px; border-radius: 50%; }
+.cb-week i.marked { background: #9884ff; }
+.cb-week [aria-current] i.marked { background: white; }
+
+.cb-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, currentColor 18%, transparent) transparent;
+}
+.cb-section + .cb-section { margin-top: 10px; }
+.cb-section h3 {
+  margin: 0 0 3px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.cb-section h3 span {
+  min-width: 18px;
+  padding: 2px 4px;
+  border-radius: 6px;
+  font-size: 10px;
+  text-align: center;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+.cb-section ul { margin: 0; padding: 0; list-style: none; }
+.cb-section .cb-row {
+  display: grid;
+  grid-template-columns: 60px 9px minmax(0,1fr) auto;
+  gap: 7px;
+  align-items: center;
+  width: 100%;
+  min-height: 38px;
+  padding: 3px;
+  border-radius: 9px;
+  text-align: left;
+}
+.cb-when {
+  display: grid;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.cb-when em { font-style: normal; font-size: 10.5px; opacity: .7; }
+.cb-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tag, #9382f8);
+}
+.cb-section li:not(:last-child) .cb-dot::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 3px;
+  width: 2px;
+  height: 22px;
+  background: var(--cb-divider);
+}
+.cb-title, .cb-tags span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cb-title { font-size: 12.5px; font-weight: 550; }
+.cb-section li.done .cb-title { opacity: .55; text-decoration: line-through; }
+.cb-section li.done .cb-dot { background: transparent; box-shadow: inset 0 0 0 2px var(--tag, #9382f8); }
+.cb-tags { gap: 3px; font-size: 11px; }
+.cb-tags span {
+  max-width: 60px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tag) 15%, transparent);
+  color: color-mix(in srgb, var(--tag) 56%, var(--surface-ink, var(--cb-ink)));
+  font-weight: 600;
+}
+.cb-card [data-color="violet"] { --tag: #8562ed; }
+.cb-card [data-color="blue"] { --tag: #4185ed; }
+.cb-card [data-color="green"] { --tag: #39aa70; }
+.cb-card [data-color="amber"] { --tag: #df9024; }
+.cb-card [data-color="rose"] { --tag: #e75e89; }
+.cb-card [data-color="teal"] { --tag: #21a99b; }
+
+.cb-empty {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  height: 100%;
+  gap: 7px;
+  font-size: 11.5px;
+  color: var(--cb-muted);
+}
+.cb-empty .icon { width: 26px; height: 26px; }
+.cb-empty b { font-size: 13px; }
+
+.cb-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: 7px;
+}
+.cb-foot .cb-add, .cb-foot .cb-open {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  height: 34px;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.cb-foot .cb-add {
+  background: linear-gradient(150deg, #826dff, var(--cb-accent) 78%);
+  color: #fff;
+  box-shadow: 0 5px 12px -6px rgba(68, 48, 190, 0.62);
+}
+.cb-foot .cb-open {
+  background: color-mix(in srgb, #8170fa 12%, transparent);
+  color: color-mix(in srgb, #866cff 62%, var(--surface-ink, var(--cb-ink)));
+}
+.cb-foot .icon, .cb-foot .icon svg {
+  display: block;
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+
+/* 快速新建日程：在同一张卡片内切换，保持窗口与卡片尺寸不变。 */
+.cb-compose {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  gap: 10px;
+  animation: cb-compose-in 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes cb-compose-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.cb-form {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+}
+.cb-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+.cb-label {
+  color: var(--cb-muted);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+}
+
+.cb-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 11px;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  border-radius: 12px;
+  /* 跟随卡片文字色取底色，乳白与墨夜等主题材质下都能保持足够对比。 */
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  color: inherit;
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.2;
+  outline: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+.cb-input::placeholder { color: color-mix(in srgb, currentColor 46%, transparent); opacity: 1; }
+@media (hover: hover) {
+  .cb-input:hover { border-color: color-mix(in srgb, currentColor 22%, transparent); }
+}
+.cb-input:focus {
+  border-color: color-mix(in srgb, #7763f5 68%, currentColor);
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, #7763f5 17%, transparent);
+}
+.cb-title-input {
+  height: 42px;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+}
+
+.cb-when-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 102px;
+  align-items: stretch;
+  gap: 7px;
+}
+.cb-date-step {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 28px;
+  align-items: center;
+  height: 40px;
+  padding: 0 3px;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.cb-step {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 30px;
+  border-radius: 9px;
+  color: var(--cb-muted);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1;
+}
+.cb-step:disabled { opacity: 0.28; cursor: default; }
+.cb-step:active:not(:disabled) { scale: 0.92; }
+.cb-date-value {
+  display: flex;
+  min-width: 0;
+  justify-content: center;
+  align-items: baseline;
+  gap: 5px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.cb-date-value b { font-size: 12.5px; font-weight: 650; }
+.cb-date-value span { color: var(--cb-muted); font-size: 10.5px; }
+/* 只用键盘/上下键调整时间，隐藏原生时间弹层：弹层失焦会触发简要面板自动关闭。 */
+.cb-time {
+  padding: 0 6px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.cb-time::-webkit-calendar-picker-indicator { display: none; }
+
+.cb-remind-row {
+  display: flex;
+  min-height: 30px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cb-switch-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 2px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.cb-switch-btn[aria-checked="false"] { color: var(--cb-muted); }
+.cb-switch {
+  position: relative;
+  flex: none;
+  width: 27px;
+  height: 16px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 20%, transparent);
+  transition: background-color 160ms ease;
+}
+.cb-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(20, 18, 40, 0.28);
+  transition: transform 170ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cb-switch.on {
+  background: linear-gradient(135deg, #8d7bff, var(--cb-accent));
+}
+.cb-switch.on::after { transform: translateX(11px); }
+
+.cb-lead-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--cb-muted);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+.cb-lead-input {
+  width: 46px;
+  height: 29px;
+  padding: 0 3px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 650;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.cb-lead-input::-webkit-inner-spin-button,
+.cb-lead-input::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+.cb-remind-off { color: var(--cb-muted); font-size: 11px; }
+
+.cb-form-hint {
+  min-height: 16px;
+  margin: auto 0 0;
+  color: var(--cb-muted);
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+.cb-form-hint.error {
+  color: color-mix(in srgb, #de3e59 78%, var(--surface-ink, var(--cb-ink)));
+  font-weight: 600;
+}
+.cb-form-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 7px;
+}
+.cb-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.cb-card .cb-btn-ghost {
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  color: var(--surface-ink, var(--cb-ink));
+}
+.cb-card .cb-btn-primary {
+  background: linear-gradient(150deg, #826dff, var(--cb-accent) 78%);
+  color: #fff;
+  box-shadow: 0 6px 14px -7px rgba(66, 48, 190, 0.62);
+}
+.cb-btn:disabled { opacity: 0.58; cursor: default; }
+.cb-card .cb-btn:disabled:active { scale: none; }
+
+.cb-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 56px;
+  z-index: 3;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, #20243b 88%, transparent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  box-shadow: 0 6px 16px -7px rgba(12, 14, 28, 0.55);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.cb-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (hover: hover) {
+  .cb-week button:not([aria-current]):hover, .cb-row:hover, .cb-head .cb-close:hover {
+    background-color: color-mix(in srgb, currentColor 8%, transparent);
+  }
+  .cb-foot .cb-add:hover { filter: brightness(1.06); }
+  .cb-foot .cb-open:hover { background-color: #806aff38; }
+  .cb-step:hover:not(:disabled) {
+    background-color: color-mix(in srgb, currentColor 8%, transparent);
+    color: inherit;
+  }
+  .cb-switch-btn:hover .cb-switch { filter: brightness(1.06); }
+  .cb-card .cb-btn-ghost:hover:not(:disabled) { background-color: color-mix(in srgb, currentColor 11%, transparent); }
+  .cb-card .cb-btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cb-card { animation: none; }
+  .cb-card button { transition: none; }
+  .cb-card button:active { scale: none; }
+  .cb-compose { animation: none; }
+  .cb-step:active:not(:disabled) { scale: none; }
+  .cb-input, .cb-switch, .cb-switch::after, .cb-toast { transition: none; }
+}

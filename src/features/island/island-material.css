@@ -1,0 +1,97 @@
+/* 胶囊、简约卡片与设置预览共用。跟随小球时保留各视图原有的色板和对比度校正。 */
+:is([data-material="milk"], [data-material="ash"], [data-material="glass"]) {
+  color-scheme: light;
+}
+
+[data-material="milk"] {
+  --surface: rgba(255, 254, 249, .975);
+  --surface-ink: #172331;
+  --surface-edge: rgba(255, 255, 255, .78);
+  --surface-radius: 23px;
+}
+
+[data-material="ash"] {
+  --surface: linear-gradient(145deg, #f4f6f8, #dce1e7);
+  --surface-ink: #1d2530;
+  --surface-edge: #ffffff8c;
+  --surface-radius: 18px;
+}
+
+/* 透明 BrowserWindow 里不依赖背后桌面的模糊采样，叠加浅色底与内高光。 */
+[data-material="glass"] {
+  --surface:
+    radial-gradient(ellipse at 12% 5%, #ffffffb0, transparent 54%),
+    linear-gradient(135deg, #cbecffc9, #e9e5ffbf 46%, #ffebf7bd 76%, #cdf5ffcc);
+  --surface-ink: #101a30;
+  --surface-edge: #ffffffe5;
+  --surface-radius: 25px;
+  --surface-rim: inset 1px 1px 1px #fff, inset -2px -2px 5px #ffffffcf,
+    inset 2px 3px 9px #ffffffa6;
+  backdrop-filter: blur(14px) saturate(145%);
+}
+
+[data-material="ink"] {
+  --surface: linear-gradient(150deg, #282d39, #181b25 70%);
+  --surface-ink: #f8faff;
+  --surface-edge: #ffffff20;
+  --surface-radius: 23px;
+  color-scheme: dark;
+}
+
+[data-material]:not([data-material="ball"]) {
+  color: var(--surface-ink);
+  background: var(--surface);
+  border-color: var(--surface-edge);
+  box-shadow: 0 9px 18px -6px #1118323d, 0 2px 6px #13234014,
+    var(--surface-rim, inset 0 1px 0 #ffffff0a);
+}
+
+[data-material]:not([data-material="ball"], .island-pill, .qa-card) {
+  border-radius: var(--surface-radius);
+}
+
+[data-material]:is([data-material="milk"], [data-material="ash"], [data-material="ink"])::before {
+  display: none;
+}
+
+.np-card[data-material]:not([data-material="ball"]) {
+  --panel-ink: var(--surface-ink);
+  --panel-muted: color-mix(in srgb, var(--surface-ink) 74%, transparent);
+  --panel-faint: color-mix(in srgb, var(--surface-ink) 62%, transparent);
+  --panel-active: color-mix(in srgb, var(--surface-ink) 13%, transparent);
+  --panel-field: color-mix(in srgb, var(--surface-ink) 6%, transparent);
+  --panel-field-hover: var(--panel-active);
+  --panel-line: var(--panel-active);
+  --accent: var(--surface-music, #bc2857);
+  --accent-soft: #e0467c19;
+}
+
+.np-card[data-material="ink"] { --surface-music: #ff8eb3; }
+.np-card .np-art {
+  background: radial-gradient(circle at 63% 33%, #fff3bd 0 12%, transparent 13%),
+    linear-gradient(165deg, transparent 57%, #6257a2 58%, #324c90),
+    linear-gradient(#505ab5, #ee948b 60%, #ffd49b);
+  color: #fff;
+}
+.np-card .np-kicker { color: var(--accent); opacity: 1; }
+
+.qa-card .qa-input::placeholder, .qa-card .qa-preview.is-empty { opacity: .64; }
+.qa-card .qa-foot, .qa-card .qa-enter { opacity: .58; }
+.qa-card .qa-icon { color: #3576c8; opacity: 1; }
+.qa-card[data-material="ink"] .qa-icon { color: #8cbafa; }
+.forecast-card .fc-metric { border-radius: 12px; }
+.forecast-card .fc-metric-icon { color: #328bd7; opacity: 1; }
+.forecast-card .fc-metric--sun .fc-metric-icon { color: #f49e1a; }
+.forecast-card .fc-day:first-child { background: #4989fd15; border-radius: 12px; }
+.forecast-card .fc-day-icon, .forecast-card .fc-hero, .island-pill .island-weather-icon {
+  --weather-sun: #ffad13;
+  color: #509ff2;
+  opacity: 1;
+}
+.forecast-card[data-material="ink"] { --fc-accent: #83c6ff; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-material], [data-material] .island-speech, [data-material] .island-speech-dot {
+    animation: none;
+  }
+}

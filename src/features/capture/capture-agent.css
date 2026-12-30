@@ -1,0 +1,353 @@
+/* OCR 结果面板：与工具栏同款玻璃质感，正文可选中复制。 */
+.shot-ocr {
+  position: absolute;
+  z-index: 26;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  min-height: 0;
+  overflow: hidden;
+  color-scheme: dark;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(18, 20, 28, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.44);
+  backdrop-filter: blur(18px) saturate(140%);
+  color: #f2f4ff;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.shot-ocr-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.shot-ocr-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.shot-ocr-meta {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.shot-ocr-dirty {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 176, 32, 0.18);
+  color: #ffce6a;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.shot-ocr-close {
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.shot-ocr-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.shot-ocr-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+.shot-ocr-text {
+  margin: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: rgba(255, 255, 255, 0.92);
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+
+.shot-ocr-state {
+  padding: 12px 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.shot-agent-loading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.shot-ocr-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* 截图 Agent：分析摘要、证据来源与确认动作卡片。 */
+.shot-agent .shot-agent-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+.shot-agent-context {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.62);
+  cursor: pointer;
+}
+
+.shot-agent-context input {
+  accent-color: #8a78f8;
+}
+
+.shot-agent-context em {
+  margin-left: auto;
+  color: #ffce6a;
+  font-style: normal;
+}
+
+.shot-agent-summary {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.shot-agent-conflicts {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(255, 176, 32, 0.12);
+  border: 1px solid rgba(255, 176, 32, 0.26);
+  color: #ffd88a;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.shot-agent-evidence {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.shot-agent-evidence > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.shot-agent-evidence em {
+  flex-shrink: 0;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(124, 108, 240, 0.2);
+  color: #c8c0ff;
+  font-style: normal;
+}
+
+.shot-agent-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.shot-agent-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 8px 9px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.shot-agent-action-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.shot-agent-action-head b {
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.shot-agent-action-head span {
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.shot-agent-action-detail {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 12px;
+  line-height: 1.55;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.shot-agent-action-note {
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.055);
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.shot-agent-action-note.is-warning {
+  background: rgba(255, 176, 32, 0.13);
+  color: #ffd88a;
+  border: 1px solid rgba(255, 176, 32, 0.24);
+}
+
+.shot-agent-action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.shot-agent-form {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  color-scheme: dark;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.shot-agent-form-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.shot-agent-form-row--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.shot-agent-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 10px;
+}
+
+.shot-agent-form input,
+.shot-agent-form select,
+.shot-agent-form textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 5px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 6px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.065);
+  color: rgba(255, 255, 255, 0.92);
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 1.4;
+  color-scheme: dark;
+}
+
+.shot-agent-form textarea {
+  resize: vertical;
+  min-height: 48px;
+}
+
+.shot-agent-form select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 22px;
+  background-color: #1b1d27;
+  background-image:
+    linear-gradient(45deg, transparent 50%, rgba(255, 255, 255, 0.62) 50%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.62) 50%, transparent 50%);
+  background-position:
+    calc(100% - 12px) calc(50% - 1px),
+    calc(100% - 8px) calc(50% - 1px);
+  background-size:
+    4px 4px,
+    4px 4px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+.shot-agent-form select option,
+.shot-agent-form select optgroup {
+  background-color: #1b1d27;
+  color: #f2f4ff;
+  color-scheme: dark;
+}
+
+.shot-agent-form select option:checked {
+  background-color: #4f49c9;
+  color: #ffffff;
+}
+
+.shot-agent-form input:focus,
+.shot-agent-form select:focus,
+.shot-agent-form textarea:focus {
+  border-color: rgba(154, 139, 255, 0.68);
+}
+
+.shot-agent-form input:disabled {
+  opacity: 0.58;
+  cursor: default;
+}
+
+.shot-agent-form-hint {
+  color: rgba(255, 255, 255, 0.46);
+  font-size: 10px;
+  line-height: 1.45;
+}

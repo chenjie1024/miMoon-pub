@@ -1,0 +1,164 @@
+:root {
+  --mood-fg: #1f2430;
+  --mood-muted: rgba(31, 36, 48, 0.58);
+  --mood-accent: #7c9cf5;
+  --mood-surface: rgba(255, 255, 255, 0.42);
+  --mood-border: rgba(115, 130, 180, 0.2);
+  --mood-shadow: rgba(50, 65, 120, 0.12);
+}
+
+[data-theme="dark"] {
+  --mood-fg: #eef1ff;
+  --mood-muted: rgba(238, 241, 255, 0.58);
+  --mood-accent: #9db4ff;
+  --mood-surface: rgba(255, 255, 255, 0.07);
+  --mood-border: rgba(180, 195, 255, 0.16);
+  --mood-shadow: rgba(0, 0, 0, 0.3);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: transparent;
+  color: var(--mood-fg);
+  font-family: "Segoe UI Variable Display", "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+body {
+  box-sizing: border-box;
+  padding: 16px;
+}
+
+body:not(.surface-board):not(.surface-compact):not(.surface-screen) {
+  padding: 0;
+}
+
+.mood-app {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.mood-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mood-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.mood-subtitle {
+  margin: 3px 0 0;
+  color: var(--mood-muted);
+  font-size: 11px;
+}
+
+.mood-badge {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border: 1px solid var(--mood-border);
+  border-radius: 999px;
+  color: var(--mood-muted);
+  font-size: 10px;
+}
+
+.mood-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--mood-border);
+  border-radius: 16px;
+  background: var(--mood-surface);
+  box-shadow: 0 8px 22px var(--mood-shadow);
+}
+
+.mood-count {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--mood-accent);
+}
+
+body[data-tone="happy"] .mood-count {
+  color: #f4a63a;
+}
+
+.mood-hint {
+  margin: 0;
+  color: var(--mood-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.mood-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mood-btn {
+  appearance: none;
+  border: 1px solid var(--mood-border);
+  border-radius: 10px;
+  background: var(--mood-surface);
+  color: var(--mood-fg);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 7px 12px;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.mood-btn:hover {
+  border-color: var(--mood-accent);
+}
+
+.mood-btn:active {
+  transform: translateY(1px);
+}
+
+.mood-btn--primary {
+  border-color: transparent;
+  background: var(--mood-accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+body.surface-compact {
+  padding: 12px;
+}
+
+body.surface-compact .mood-count {
+  font-size: 30px;
+}
+
+body.surface-compact .mood-hero {
+  padding: 10px 12px;
+}
+
+body.surface-screen {
+  padding: 18px 20px;
+}
+
+body.surface-screen .mood-count {
+  font-size: 54px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mood-btn {
+    transition: none;
+  }
+}

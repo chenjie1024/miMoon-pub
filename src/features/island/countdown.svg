@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 144"><style>
+  @media (prefers-reduced-motion: no-preference) {
+    .drift { animation: drift 13s ease-in-out infinite alternate; }
+    @keyframes drift { to { transform: translateX(-8px); } }
+  }
+ </style>
+ <defs>
+  <linearGradient id="art2glow" x2="0" y2="1">
+  <stop offset="0" stop-color="#ffdf87"/>
+  <stop offset="1" stop-color="#f98c63"/></linearGradient>
+  <linearGradient id="art2sea" x2="0" y2="1">
+  <stop offset="0" stop-color="#7cd4e9"/>
+  <stop offset="1" stop-color="#4b8dd3"/></linearGradient><clipPath id="art2clip">
+  <circle cx="260" cy="79" r="43"/></clipPath>
+ <radialGradient id="art2a">
+  <stop stop-color="#ffac76" stop-opacity=".35"/>
+  <stop offset="1" stop-color="#fff3be" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="265" cy="75" rx="91" ry="78" fill="url(#art2a)"/>
+  <g clip-path="url(#art2clip)">
+  <path fill="url(#art2glow)" d="M210 30h100v100H210Z"/>
+  <circle cx="252" cy="74" r="16" fill="#fff2ad"/>
+  <path d="M215 83q12-7 23 1t34-4 34-8v34h-91Z" fill="#df705d"/>
+  <path d="M214 87h95v41h-95z" fill="url(#art2sea)"/>
+  <path fill="#fff6ca" d="m235 88 29 1-20 2 16 2-21 1 14 2-12 1 8 1-17 2 8-4-6-3 8-2Z"/>
+  <path d="M306 76 275 86 263 98 305 104Z" fill="#374569"/>
+ <path d="M265 81h15l-3-26h-9Z" fill="#fff"/>
+  <path fill="#ed5e52" d="M267 65h11l1 6h-13Z"/>
+  <path fill="#284163" d="M267 54v-8h11v8h3v3h-17v-3Zm-2-9 7-5 8 5Z"/>
+  <path fill="#fff3a4" d="M269 48h7v6h-7Z"/>
+  <path fill="#364664" d="M263 80h19l12 12h-43Z"/>
+ <g stroke="#5d5366" stroke-width="1.2" fill="none" stroke-linecap="round">
+  <path d="M232 58q3 0 5 3 1-4 5-4M244 51q2 0 3 2 1-2 3-2"/></g>
+ <g class="drift">
+  <path d="M220 102h18l-4 4h-10Z" fill="#243650"/>
+  <path d="M229 88v13h-8Z" fill="white"/>
+  <path d="M231 92v9h6Z" fill="#fff4c3"/></g></g></svg>

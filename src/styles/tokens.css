@@ -1,0 +1,41 @@
+:root,
+:root[data-theme="light"] {
+  --panel-bg: linear-gradient(165deg, #fcfcff, #eef0f8);
+  --panel-ink: #1b1f2a;
+  --panel-muted: #6b7280;
+  --panel-faint: #9aa1af;
+  --panel-line: rgba(20, 25, 40, 0.08);
+  --panel-field: rgba(20, 25, 40, 0.045);
+  --panel-field-hover: rgba(20, 25, 40, 0.07);
+  --panel-active: rgba(20, 25, 40, 0.10);
+  --panel-nav: rgba(20, 25, 40, 0.035);
+  --accent: #7c6cf0;
+  --accent-2: #9a8bff;
+  --accent-soft: rgba(124, 108, 240, 0.14);
+  --menu-bg: rgba(255, 255, 255, 0.96);
+  --menu-ink: #1b1b22;
+  --menu-border: rgba(30, 26, 55, 0.08);
+  --menu-shadow: 0 12px 24px rgba(30, 24, 70, 0.18), 0 2px 6px rgba(30, 24, 70, 0.12);
+  --danger: #e4574a;
+}
+
+:root[data-theme="dark"] {
+  --panel-bg: radial-gradient(420px 220px at 18% 0%, rgba(139, 124, 246, 0.20), transparent 62%),
+    linear-gradient(165deg, rgba(30, 34, 52, 0.98), rgba(15, 18, 29, 0.99));
+  --panel-ink: #e8ecf8;
+  --panel-muted: #8f98b0;
+  --panel-faint: #6f7890;
+  --panel-line: rgba(255, 255, 255, 0.08);
+  --panel-field: rgba(255, 255, 255, 0.045);
+  --panel-field-hover: rgba(255, 255, 255, 0.08);
+  --panel-active: rgba(255, 255, 255, 0.12);
+  --panel-nav: rgba(255, 255, 255, 0.03);
+  --accent: #9a8bff;
+  --accent-2: #7c6cf0;
+  --accent-soft: rgba(139, 124, 246, 0.16);
+  --menu-bg: rgba(32, 36, 52, 0.94);
+  --menu-ink: #e8ecf8;
+  --menu-border: rgba(255, 255, 255, 0.10);
+  --menu-shadow: 0 12px 24px rgba(0, 0, 0, 0.36), 0 2px 6px rgba(0, 0, 0, 0.24);
+  --danger: #ff7a6e;
+}

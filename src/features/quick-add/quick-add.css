@@ -1,0 +1,182 @@
+/* 一句话记下：胶囊下方展开的输入条，材质跟随小球配色。 */
+
+body[data-kind="quick-add"] {
+  background: transparent;
+  overflow: hidden;
+}
+
+.qa-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.qa-card {
+  position: absolute;
+  inset: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 13px 8px;
+  overflow: hidden;
+  border: 1px solid var(--qa-rim, rgba(255, 255, 255, 0.62));
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    var(--qa-top, #ffffff) 0%,
+    var(--qa-mid, #efedf8) 55%,
+    var(--qa-bottom, #cfc9e4) 100%
+  );
+  color: var(--qa-ink, #1b1b22);
+  box-shadow:
+    0 10px 26px rgba(28, 22, 62, 0.26),
+    0 2px 6px rgba(28, 22, 62, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  font-family: "Segoe UI Variable Display", "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  transform-origin: top center;
+  animation: qa-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.qa-stage.above .qa-card {
+  transform-origin: bottom center;
+  animation-name: qa-in-up;
+}
+
+.qa-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+}
+
+.qa-icon {
+  display: grid;
+  flex: 0 0 18px;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  opacity: 0.5;
+}
+
+.qa-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.qa-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 560;
+  line-height: 1.4;
+  outline: none;
+}
+
+.qa-input::placeholder {
+  color: currentColor;
+  opacity: 0.38;
+}
+
+.qa-enter {
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  font-size: 8.5px;
+  font-weight: 600;
+  opacity: 0.35;
+}
+
+.qa-preview {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 20px;
+  overflow: hidden;
+  font-size: 10.5px;
+  line-height: 1.35;
+  opacity: 0.78;
+  white-space: nowrap;
+}
+
+.qa-preview.is-empty {
+  opacity: 0.42;
+}
+
+.qa-preview.is-error {
+  color: #c0392b;
+  opacity: 0.95;
+}
+
+[data-theme="dark"] .qa-preview.is-error {
+  color: #ff9a8f;
+}
+
+.qa-chip {
+  flex: 0 0 auto;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  font-size: 9.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.qa-chip.is-priority {
+  background: rgba(224, 169, 79, 0.18);
+  color: #a8792a;
+}
+
+[data-theme="dark"] .qa-chip.is-priority {
+  color: #f0c06a;
+}
+
+.qa-title {
+  min-width: 0;
+  overflow: hidden;
+  color: inherit;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.qa-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 8.5px;
+  opacity: 0.34;
+  white-space: nowrap;
+}
+
+@keyframes qa-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes qa-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qa-card {
+    animation: none;
+  }
+}

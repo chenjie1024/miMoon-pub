@@ -1,0 +1,68 @@
+/* 跨窗口复用的控件基元：按钮与键帽。
+   这两个样式原来分别长在 settings.css / workbench.css 里，但实际使用者是多个窗口：
+   - .btn / .btn.ghost / .btn.mini：设置面板与 exe-picker（"浏览其他 .exe…"、"取消"）。
+   - .keycap / .keycap__body / .keycap__face：工作台 Ctrl+K 面板、本地搜索窗、悬浮球敲键特效。
+   按窗口拆包后各自只加载自己的样式，跨窗口借用就会掉样式，所以放在基础的 styles/ 里随每个窗口加载。 */
+
+.btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 150ms ease, transform 120ms ease, border-color 150ms ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn.mini {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.btn.ghost {
+  background: var(--panel-field);
+  border-color: var(--panel-line);
+  color: var(--panel-muted);
+}
+
+.btn.ghost:hover {
+  background: var(--panel-field-hover);
+  color: var(--panel-ink);
+}
+
+.keycap {
+  display: inline-flex;
+  flex: 0 0 auto;
+  padding: 1px;
+  border-radius: 6px;
+  background: linear-gradient(to bottom, rgba(214, 211, 209, 0.75), transparent);
+}
+
+.keycap__body {
+  display: inline-flex;
+  padding: 1px;
+  border-radius: 5px;
+  background: linear-gradient(to bottom, #ffffff, rgba(231, 229, 228, 0.4));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.keycap__face {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 14px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: linear-gradient(to bottom, rgba(231, 229, 228, 0.4), rgba(255, 255, 255, 0.8));
+  color: #57534e;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  white-space: nowrap;
+}

@@ -1,0 +1,590 @@
+/* 快捷应用：大文件夹网格、应用图标与完整目录浮层。 */
+
+.qa-grid-root {
+  position: relative;
+  height: 100%;
+  overflow: auto;
+  padding: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(107, 92, 240, 0.24) transparent;
+}
+
+.qa-folder-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-content: start;
+}
+
+.qa-folder-card {
+  min-width: 0;
+}
+
+.qa-folder-card.is-wide {
+  grid-column: 1 / -1;
+}
+
+.qa-folder-shell {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-height: 190px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  border-radius: 22px;
+  background:
+    radial-gradient(90% 70% at 10% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
+    linear-gradient(145deg, rgba(205, 240, 228, 0.82), rgba(171, 220, 207, 0.58));
+  box-shadow: 0 14px 30px -22px rgba(31, 43, 78, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  overflow: hidden;
+}
+
+.qa-folder-card:nth-child(2n) .qa-folder-shell {
+  background:
+    radial-gradient(90% 70% at 10% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
+    linear-gradient(145deg, rgba(255, 241, 204, 0.82), rgba(239, 211, 160, 0.52));
+}
+
+.qa-folder-shell.is-wide {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  min-height: 170px;
+}
+
+.qa-folder-shell.is-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qa-app {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 4px;
+  border: 0;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #4c566a;
+  box-shadow: 0 5px 14px -10px rgba(31, 43, 78, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+
+.qa-app:hover,
+.qa-app:focus-visible {
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 14px 24px -12px rgba(31, 43, 78, 0.45), inset 0 1px 0 #fff;
+  outline: 2px solid rgba(107, 92, 240, 0.35);
+  outline-offset: 1px;
+  transform: translateY(-3px) scale(1.02);
+}
+
+.qa-app-icon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  overflow: hidden;
+  color: #fff;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 800;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 7px 14px -8px rgba(31, 43, 78, 0.45);
+}
+
+.qa-app-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.qa-app-name {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qa-overflow {
+  display: grid;
+  grid-template-columns: repeat(2, 26px);
+  grid-template-rows: repeat(2, 26px);
+  gap: 4px;
+  align-content: center;
+  justify-content: center;
+  align-self: center;
+  justify-self: center;
+  width: 78px;
+  height: 78px;
+  padding: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.42);
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.qa-overflow:hover,
+.qa-overflow:focus-visible {
+  background: rgba(255, 255, 255, 0.72);
+  outline: 2px solid rgba(107, 92, 240, 0.3);
+}
+
+.qa-mini {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  overflow: hidden;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 7px;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.qa-mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.qa-overflow .qa-more {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  padding: 2px 4px;
+  border-radius: 5px;
+  background: #31394c;
+  color: #fff;
+  font-size: 7px;
+  font-weight: 700;
+}
+
+.qa-overflow {
+  position: relative;
+}
+
+.qa-empty-folder {
+  color: #7e899c;
+  font-size: 10px;
+}
+
+.qa-folder-caption {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 8px 4px 0;
+  border: 0;
+  background: transparent;
+  color: #3e4759;
+  font-family: inherit;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.qa-folder-caption b {
+  font-weight: 750;
+}
+
+.qa-folder-caption span {
+  color: #98a1b2;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.qa-folder-caption .qa-chev {
+  margin-left: auto;
+  color: #a1a9b8;
+  font-size: 13px;
+}
+
+.qa-folder-caption:hover b {
+  color: #5f51d4;
+}
+
+.qa-empty {
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #8b94a6;
+  text-align: center;
+}
+
+.qa-empty span:first-child {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(107, 92, 240, 0.1);
+  color: #6b5cf0;
+}
+
+.qa-empty b {
+  color: #4a5366;
+  font-size: 12px;
+}
+
+.qa-empty span:last-child {
+  font-size: 10px;
+}
+
+/* 完整目录浮层 */
+.qa-detail {
+  position: absolute;
+  inset: 8px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.97), rgba(238, 238, 249, 0.96));
+  box-shadow: 0 24px 50px -24px rgba(24, 34, 65, 0.5);
+  backdrop-filter: blur(20px);
+}
+
+.qa-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  border-bottom: 1px solid rgba(32, 43, 70, 0.06);
+}
+
+.qa-detail-head b {
+  color: #343d50;
+  font-size: 12px;
+}
+
+.qa-detail-head span {
+  color: #9aa2b4;
+  font-size: 9px;
+}
+
+.qa-back,
+.qa-close-detail {
+  border: 0;
+  background: transparent;
+  color: #6a5ed8;
+  font-family: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.qa-close-detail {
+  margin-left: auto;
+  color: #8b94a6;
+  font-size: 17px;
+  line-height: 1;
+}
+
+.qa-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 9px;
+  align-content: start;
+  flex: 1;
+  padding: 13px;
+  overflow: auto;
+}
+
+.qa-detail-grid .qa-app {
+  min-height: 88px;
+}
+
+.qa-detail-empty {
+  grid-column: 1 / -1;
+  padding: 24px;
+  color: #98a1b2;
+  font-size: 10px;
+  text-align: center;
+}
+
+.qa-detail-enter-active,
+.qa-detail-leave-active {
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.qa-detail-enter-from,
+.qa-detail-leave-to {
+  opacity: 0;
+  transform: translateY(6px) scale(0.985);
+}
+
+.qa-grid-root.is-dense {
+  padding: 8px;
+}
+
+.qa-grid-root.is-dense .qa-folder-grid {
+  gap: 9px;
+}
+
+.qa-grid-root.is-dense .qa-folder-shell {
+  min-height: 150px;
+  border-radius: 18px;
+}
+
+.qa-grid-root.is-dense .qa-app-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 11px;
+}
+
+/* 快捷应用：桌面启动器与设置窗口。 */
+
+body[data-kind="quick-apps"],
+body[data-kind="quick-apps-config"] {
+  background: transparent;
+  overflow: hidden;
+}
+
+.qa-window-stage {
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  font-family: "Segoe UI Variable Display", "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+.qa-window {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 22px;
+  background:
+    radial-gradient(900px 420px at 12% 0%, rgba(255, 255, 255, 0.94), transparent 66%),
+    linear-gradient(145deg, rgba(247, 248, 253, 0.94), rgba(228, 230, 243, 0.92));
+  box-shadow: 0 22px 55px -28px rgba(27, 36, 65, 0.5), inset 0 1px 0 #fff;
+  backdrop-filter: blur(22px);
+}
+
+.qa-window-bar {
+  display: flex;
+  flex: 0 0 38px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px 0 12px;
+  border-bottom: 1px solid rgba(32, 43, 70, 0.07);
+  -webkit-app-region: drag;
+}
+
+.qa-grip {
+  display: grid;
+  grid-template-columns: repeat(3, 3px);
+  gap: 2px;
+  opacity: 0.36;
+}
+
+.qa-grip i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #5d6680;
+}
+
+.qa-window-mark {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #8d80ff, #5c8dff);
+  color: #fff;
+  font-size: 11px;
+  box-shadow: 0 4px 10px -6px rgba(91, 107, 240, 0.8);
+}
+
+.qa-window-mark svg {
+  width: 14px;
+  height: 14px;
+}
+
+.qa-window-title {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.qa-window-title b {
+  color: #31394c;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.qa-window-title span {
+  overflow: hidden;
+  color: #98a1b2;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qa-window-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  -webkit-app-region: no-drag;
+}
+
+.qa-win-btn {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #6f798e;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.qa-win-btn:hover {
+  border-color: rgba(32, 43, 70, 0.08);
+  background: rgba(255, 255, 255, 0.62);
+  color: #4b5568;
+}
+
+.qa-win-btn.active {
+  border-color: rgba(107, 92, 240, 0.18);
+  background: rgba(107, 92, 240, 0.12);
+  color: #5d4fdc;
+}
+
+.qa-win-btn.close:hover {
+  background: rgba(221, 90, 81, 0.12);
+  color: #c44a43;
+}
+
+.qa-win-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.qa-window > .qa-grid-root {
+  flex: 1;
+  min-height: 0;
+}
+
+.qa-window-empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #8b94a6;
+  font-size: 10px;
+}
+
+.qa-window-empty b {
+  color: #4a5366;
+  font-size: 12px;
+}
+
+.qa-window-empty span:first-child {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(107, 92, 240, 0.1);
+  color: #6b5cf0;
+}
+
+.theme-dark .qa-window {
+  border-color: rgba(255, 255, 255, 0.12);
+  background:
+    radial-gradient(900px 420px at 12% 0%, rgba(70, 76, 105, 0.72), transparent 66%),
+    linear-gradient(145deg, rgba(24, 29, 44, 0.96), rgba(16, 20, 31, 0.96));
+  color: #edf0f8;
+}
+
+.theme-dark .qa-window-bar {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.theme-dark .qa-window-title b,
+.theme-dark .qa-folder-caption {
+  color: #edf0f8;
+}
+
+.theme-dark .qa-window-title span,
+.theme-dark .qa-folder-caption span {
+  color: #98a1b2;
+}
+
+.theme-dark .qa-app {
+  background: rgba(255, 255, 255, 0.07);
+  color: #dfe5f3;
+}
+
+.theme-dark .qa-app:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.theme-dark .qa-folder-shell {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.qa-window {
+  position: relative;
+}
+
+/* 右下角缩放热区：透明无边框窗口在部分 Windows 主题下边缘不好拖。 */
+.qa-resize-grip {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  z-index: 10;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  -webkit-app-region: no-drag;
+}
+
+.qa-resize-grip::before,
+.qa-resize-grip::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  border-right: 1px solid rgba(90, 100, 126, 0.42);
+  border-bottom: 1px solid rgba(90, 100, 126, 0.42);
+  pointer-events: none;
+}
+
+.qa-resize-grip::before {
+  width: 10px;
+  height: 10px;
+}
+
+.qa-resize-grip::after {
+  width: 5px;
+  height: 5px;
+}

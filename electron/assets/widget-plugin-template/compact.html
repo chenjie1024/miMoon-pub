@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="surface-compact">
+    <main class="mood-app">
+      <header class="mood-head">
+        <div>
+          <h1 class="mood-title" data-role="title">今天的心情</h1>
+          <p class="mood-subtitle">岛上简约窗口</p>
+        </div>
+      </header>
+      <section class="mood-hero">
+        <div class="mood-count" data-role="count">0</div>
+        <p class="mood-hint" data-role="hint">每点一次 +1。</p>
+      </section>
+      <div class="mood-actions">
+        <button class="mood-btn mood-btn--primary" type="button" data-action="inc">+1</button>
+        <button class="mood-btn" type="button" data-action="dec">-1</button>
+      </div>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

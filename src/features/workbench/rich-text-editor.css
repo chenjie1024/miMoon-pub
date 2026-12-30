@@ -1,0 +1,405 @@
+.rte {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rte-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--wb-surface-strong, rgba(255, 255, 255, 0.52));
+  box-shadow: var(--wb-soft-shadow, 0 18px 44px -34px rgba(38, 50, 88, 0.44));
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+
+[data-theme="dark"] .rte-toolbar {
+  background: var(--wb-surface-strong, rgba(255, 255, 255, 0.085));
+}
+
+.rte-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-right: 3px;
+  border-right: 0;
+}
+
+.rte-group--last {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.rte-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 28px;
+  min-width: 28px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  outline: 0;
+  background: transparent;
+  color: var(--wb-muted);
+  font: inherit;
+  font-size: 10.5px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.rte-btn b,
+.rte-btn i,
+.rte-btn u,
+.rte-btn s {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.rte-btn:hover {
+  border-color: transparent;
+  background: var(--wb-surface-strong, rgba(255, 255, 255, 0.52));
+  color: var(--wb-ink);
+}
+
+[data-theme="dark"] .rte-btn:hover {
+  background: var(--wb-surface-strong, rgba(255, 255, 255, 0.085));
+}
+
+.rte-btn.active {
+  border-color: color-mix(in srgb, var(--wb-accent) 26%, transparent);
+  background: var(--wb-accent-soft);
+  color: var(--wb-accent);
+}
+
+.rte-btn.primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--wb-accent), var(--wb-accent-2));
+  color: #fff;
+  padding: 0 11px;
+  box-shadow: 0 8px 18px -12px color-mix(in srgb, var(--wb-accent) 70%, transparent);
+}
+
+.rte-btn.primary:hover {
+  border-color: transparent;
+  color: #fff;
+  filter: brightness(1.04);
+}
+
+.rte-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--wb-surface-soft, rgba(255, 255, 255, 0.2));
+}
+
+[data-theme="dark"] .rte-panel {
+  background: var(--wb-surface-soft, rgba(255, 255, 255, 0.035));
+}
+
+.rte-panel-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px;
+  color: var(--wb-ink);
+  font-size: 11.5px;
+}
+
+.rte-panel-head b {
+  font-weight: 650;
+}
+
+.rte-panel-head span {
+  color: var(--wb-faint);
+  font-size: 10px;
+}
+
+.rte-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rte-field > span {
+  color: var(--wb-faint);
+  font-size: 10px;
+}
+
+.rte-field input,
+.rte-field textarea {
+  width: 100%;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  outline: 0;
+  background: var(--wb-surface-soft, rgba(255, 255, 255, 0.2));
+  color: var(--wb-ink);
+  font: inherit;
+  font-size: 11.5px;
+}
+
+.rte-field input {
+  height: 32px;
+}
+
+.rte-field textarea {
+  min-height: 90px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+[data-theme="dark"] .rte-field input,
+[data-theme="dark"] .rte-field textarea {
+  background: var(--wb-surface-soft, rgba(255, 255, 255, 0.035));
+}
+
+.rte-field input:focus,
+.rte-field textarea:focus {
+  border-color: transparent;
+  background: var(--wb-surface-strong, rgba(255, 255, 255, 0.52));
+  box-shadow: 0 0 0 3px var(--wb-accent-soft, rgba(107, 92, 240, 0.12));
+}
+
+.rte-panel-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rte-error {
+  color: var(--wb-danger);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.rte-status {
+  margin-top: -2px;
+  color: var(--wb-faint);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.rte-editor {
+  min-height: 300px;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  outline: 0;
+  background: var(--wb-surface-soft, rgba(255, 255, 255, 0.2));
+  color: var(--wb-ink);
+  font-size: 13px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  transition: box-shadow 140ms ease, background 140ms ease;
+}
+
+.rte--compact .rte-toolbar {
+  position: static;
+}
+
+.rte--compact .rte-editor {
+  min-height: 170px;
+}
+
+/* 子任务内容默认只展示正文，点击获得焦点后再显示工具栏。 */
+.rte--focus-toolbar .rte-toolbar {
+  display: none;
+}
+
+.rte--focus-toolbar:focus-within .rte-toolbar {
+  display: flex;
+}
+
+.rte--focus-toolbar .rte-panel {
+  display: none;
+}
+
+.rte--focus-toolbar:focus-within .rte-panel {
+  display: flex;
+}
+
+[data-theme="dark"] .rte-editor {
+  background: var(--wb-surface-soft, rgba(255, 255, 255, 0.035));
+}
+
+.rte-editor:focus {
+  border-color: transparent;
+  background: var(--wb-surface-strong, rgba(255, 255, 255, 0.52));
+  box-shadow: 0 0 0 3px var(--wb-accent-soft, rgba(107, 92, 240, 0.12));
+}
+
+[data-theme="dark"] .rte-editor:focus {
+  background: var(--wb-surface-strong, rgba(255, 255, 255, 0.085));
+}
+
+.rte-editor.is-empty::before {
+  content: attr(data-placeholder);
+  color: var(--wb-faint);
+  pointer-events: none;
+}
+
+.rte-editor p {
+  margin: 0 0 8px;
+}
+
+.rte-editor p:last-child {
+  margin-bottom: 0;
+}
+
+.rte-editor h1,
+.rte-editor h2,
+.rte-editor h3,
+.rte-editor h4 {
+  margin: 13px 0 7px;
+  color: var(--wb-ink);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.rte-editor h1 {
+  font-size: 20px;
+}
+
+.rte-editor h2 {
+  font-size: 17px;
+}
+
+.rte-editor h3 {
+  font-size: 15px;
+}
+
+.rte-editor h4 {
+  font-size: 14px;
+}
+
+.rte-editor h1:first-child,
+.rte-editor h2:first-child,
+.rte-editor h3:first-child,
+.rte-editor h4:first-child {
+  margin-top: 0;
+}
+
+.rte-editor ul,
+.rte-editor ol {
+  margin: 6px 0;
+  padding-left: 23px;
+}
+
+.rte-editor li {
+  margin: 2px 0;
+}
+
+.rte-editor li > ul,
+.rte-editor li > ol {
+  margin: 3px 0;
+}
+
+.rte-editor blockquote {
+  margin: 10px 0;
+  padding: 8px 12px;
+  border-left: 3px solid color-mix(in srgb, var(--wb-accent) 62%, transparent);
+  border-radius: 0 9px 9px 0;
+  background: var(--wb-accent-soft);
+  color: var(--wb-muted);
+}
+
+.rte-editor pre {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: rgba(18, 22, 36, 0.055);
+  color: var(--wb-ink);
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+[data-theme="dark"] .rte-editor pre {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.rte-editor code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(18, 22, 36, 0.07);
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 0.92em;
+}
+
+[data-theme="dark"] .rte-editor code {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.rte-editor pre code {
+  padding: 0;
+  background: transparent;
+  font-size: inherit;
+}
+
+.rte-editor a {
+  color: var(--wb-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.rte-editor img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 10px 0;
+  border-radius: 10px;
+}
+
+/* SVG 图标按自身像素尺寸显示（插入时已按 viewBox 补好 width/height），最多撑到插画大小。 */
+.rte-editor img.task-rich-svg {
+  width: auto;
+  height: auto;
+  max-width: min(100%, 320px);
+  max-height: 320px;
+  background: transparent;
+}
+
+.rte-editor hr {
+  height: 1px;
+  margin: 14px 0;
+  border: 0;
+  background: var(--wb-line);
+}
+
+.rte-file-input {
+  display: none;
+}
+
+@media (max-width: 1040px) {
+  .rte-toolbar {
+    position: static;
+  }
+}

@@ -1,0 +1,210 @@
+/* 消息球：应用图标球，紧贴小球左侧/上方排布。
+   平面灵动岛同款：小球背景色纯色底 + 1px 对比描边 + 柔和圆形阴影；
+   图标使用应用自身图标，右上角红点表示有新消息。 */
+
+body[data-kind="message"] {
+  background: transparent;
+}
+
+.message-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  overflow: visible;
+  /* 与主进程 window bounds 的 PAD 一致：给阴影、hover 放大、红点和入场位移留出窗口内空间。 */
+  padding: var(--message-pad, 18px);
+}
+
+.message-row {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  gap: var(--message-gap, 8px);
+  overflow: visible;
+}
+
+.dir-left .message-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.dir-up .message-row {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.message-ball {
+  position: relative;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  /* 与久坐/喝水通知球一致：1px 对比描边 + 纯色底 + 轻圆形阴影，不用球面渐变。 */
+  border: 1px solid var(--message-line, rgba(20, 25, 40, .16));
+  border-radius: 50%;
+  box-shadow:
+    0 4px 10px rgba(20, 25, 40, .16),
+    0 1px 3px rgba(20, 25, 40, .10);
+  cursor: pointer;
+  isolation: isolate;
+  transform: translateZ(0);
+  transition:
+    transform 160ms cubic-bezier(.2, .9, .25, 1),
+    box-shadow 160ms ease;
+}
+
+.message-ball:hover {
+  transform: scale(1.06);
+  box-shadow:
+    0 4px 10px rgba(20, 25, 40, .2),
+    0 1px 3px rgba(20, 25, 40, .14),
+    0 0 0 3px rgba(255, 255, 255, .3);
+}
+
+.message-ball:active {
+  transform: scale(.96);
+}
+
+.message-ball:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.message-ball-shell {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.message-ball-icon {
+  position: relative;
+  z-index: 1;
+  /* 应用图标留出一圈球面，避免 hover 放大时贴边/被窗口裁切。 */
+  width: 64%;
+  height: 64%;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.message-ball-letter {
+  position: relative;
+  z-index: 1;
+  font-size: calc(var(--message-size, 36px) * .42);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--message-ink, #1b1b22);
+  pointer-events: none;
+}
+
+.dir-up .message-ball-letter {
+  font-size: calc(var(--message-size, 36px) * .42);
+}
+
+.message-dot {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  z-index: 3;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #f2483a;
+  box-shadow: 0 1px 3px rgba(190, 30, 30, .35);
+  transition: opacity 120ms ease;
+}
+
+.message-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 50%;
+  background: rgba(22, 24, 29, .82);
+  color: #fff;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(.8);
+  transition:
+    opacity 120ms ease,
+    transform 120ms ease,
+    background 120ms ease;
+}
+
+.message-ball:hover .message-close,
+.message-close:focus-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.message-ball:hover .message-dot {
+  opacity: 0;
+}
+
+.message-close:hover {
+  background: #f2483a;
+}
+
+/* 同一应用再次来消息：轻微挤压 + 外圈提示，不改变球的位置。 */
+.message-ball.pulse {
+  animation: message-ball-pulse 620ms cubic-bezier(.2, .9, .25, 1);
+}
+
+@keyframes message-ball-pulse {
+  0% { transform: scale(1); }
+  22% { transform: scale(1.13); }
+  46% { transform: scale(.97); }
+  70% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* 新球从靠近小球的一侧长出；行方向为 left 时小球在右侧。 */
+.message-ball-enter-active {
+  transition:
+    opacity 220ms ease,
+    transform 260ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.message-ball-enter-from {
+  opacity: 0;
+  transform: translateX(14px) scale(.55);
+}
+
+.dir-up .message-ball-enter-from {
+  transform: translateY(14px) scale(.55);
+}
+
+.message-ball-leave-active {
+  transition:
+    opacity 160ms ease,
+    transform 180ms ease;
+}
+
+.message-ball-leave-to {
+  opacity: 0;
+  transform: scale(.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message-ball,
+  .message-ball-enter-active,
+  .message-ball-leave-active {
+    transition: none;
+    animation: none;
+  }
+
+  .message-ball:hover {
+    transform: none;
+  }
+}

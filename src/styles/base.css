@@ -1,0 +1,134 @@
+/* 字体策略：仅引用操作系统自带字体，不随安装包分发任何字体文件。 */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  color: var(--panel-ink);
+  user-select: none;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  line-height: 0;
+}
+
+.icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 全局 Toggle 开关：统一设置、应用范围和状态显示中的布尔控件。 */
+:root {
+  --mi-toggle-size: 44px;
+  --mi-toggle-track: #dfe6f1;
+  --mi-toggle-knob: #fde881;
+  --mi-toggle-on: #94cf26;
+  --mi-toggle-on-knob: #fff;
+  --mi-toggle-shadow: inset 0 1px 2px rgba(20, 25, 40, 0.06), 0 1px 3px rgba(20, 25, 40, 0.1);
+  --mi-toggle-knob-shadow: 0 1px 3px rgba(20, 25, 40, 0.2);
+}
+
+:root[data-theme="dark"] {
+  --mi-toggle-track: #2a3044;
+  --mi-toggle-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --mi-toggle-knob-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.mi-toggle {
+  --mi-toggle-height: calc(var(--mi-toggle-size) / 2);
+  position: relative;
+  width: var(--mi-toggle-size);
+  height: var(--mi-toggle-height);
+  flex: 0 0 var(--mi-toggle-size);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px 100px 100px 100px;
+  outline: 0;
+  background: var(--mi-toggle-track);
+  box-shadow: var(--mi-toggle-shadow);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  vertical-align: middle;
+  transition:
+    background 280ms ease,
+    border-radius 280ms ease,
+    box-shadow 180ms ease;
+}
+
+.mi-toggle::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--mi-toggle-height);
+  height: var(--mi-toggle-height);
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 6px 100px 100px 100px;
+  background: var(--mi-toggle-knob);
+  box-shadow: var(--mi-toggle-knob-shadow);
+  transform: translateY(-50%) scale(0.7);
+  transition:
+    left 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 200ms ease,
+    border-radius 280ms ease,
+    transform 160ms ease;
+}
+
+.mi-toggle:checked {
+  border-radius: 100px 100px 6px 100px;
+  background: var(--mi-toggle-on);
+}
+
+.mi-toggle:checked::before {
+  left: 50%;
+  border-radius: 100px 100px 6px 100px;
+  background: var(--mi-toggle-on-knob);
+}
+
+.mi-toggle:focus-visible {
+  box-shadow:
+    0 0 0 3px var(--accent-soft),
+    var(--mi-toggle-shadow);
+}
+
+.mi-toggle:active::before {
+  transform: translateY(-50%) scale(0.62);
+}
+
+.mi-toggle:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.mi-toggle--sm {
+  --mi-toggle-size: 36px;
+}

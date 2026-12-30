@@ -1,0 +1,146 @@
+/* 上屏小组件窗口：透明固定窗口，宿主只画标题栏与错误层。 */
+
+body[data-kind="widget-screen"] {
+  overflow: hidden;
+  background: transparent;
+}
+
+.ws-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.ws-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--panel-line);
+  border-radius: 18px;
+  background: var(--panel-bg);
+  color: var(--panel-ink);
+  box-shadow:
+    0 10px 28px rgba(20, 25, 40, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  font-family: "Segoe UI Variable Display", "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+.ws-bar {
+  display: flex;
+  flex: 0 0 36px;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  padding: 0 8px 0 10px;
+  border-bottom: 1px solid var(--panel-line);
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+.ws-grip {
+  display: grid;
+  flex: 0 0 16px;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  color: var(--panel-faint);
+}
+
+.ws-grip svg {
+  width: 12px;
+  height: 12px;
+}
+
+.ws-title {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ws-close {
+  display: grid;
+  flex: 0 0 24px;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--panel-muted);
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+  -webkit-app-region: no-drag;
+}
+
+.ws-close:hover {
+  background: var(--panel-field-hover);
+  color: var(--panel-ink);
+}
+
+.ws-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ws-body .wps {
+  border-radius: 0;
+}
+
+.ws-missing {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  box-sizing: border-box;
+  color: var(--panel-muted);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ws-missing b {
+  color: var(--panel-ink);
+  font-size: 14px;
+}
+
+.ws-missing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.ws-open {
+  border: 1px solid var(--panel-line);
+  border-radius: 8px;
+  background: var(--panel-field-hover);
+  color: var(--panel-ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 14px;
+}
+
+.ws-open:hover {
+  border-color: var(--accent);
+}
+
+.ws-open:disabled {
+  cursor: default;
+  opacity: 0.55;
+}

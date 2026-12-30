@@ -1,0 +1,30 @@
+appId: com.xingxi.mimoon
+productName: miMoon
+copyright: Copyright © 2026 星晞
+directories:
+  app: .build/app
+  output: release
+  buildResources: build
+electronLanguages:
+  - zh-CN
+  - en-US
+electronDist: node_modules/electron/dist
+files:
+  - index.html
+  - THIRD_PARTY_NOTICES.md
+  - electron/**/*
+  - src/**/*
+  - vendor/**/*
+  - package.json
+  - "!**/*.map"
+  - "!node_modules/**/*"
+asar: true
+# 没有原生模块，跳过 @electron/rebuild，避免在受限环境里 fork 失败。
+npmRebuild: false
+win:
+  target:
+    - target: zip
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: miMoon-${version}-${arch}.${ext}

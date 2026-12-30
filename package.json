@@ -1,0 +1,56 @@
+{
+  "name": "mimoon",
+  "productName": "miMoon",
+  "version": "0.2.19",
+  "private": true,
+  "description": "miMoon — 桌面悬浮 TODO 工作台",
+  "author": "星晞",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chenjie1024/miMoon-pub.git"
+  },
+  "homepage": "https://github.com/chenjie1024/miMoon-pub#readme",
+  "bugs": {
+    "url": "https://github.com/chenjie1024/miMoon-pub/issues"
+  },
+  "main": "electron/main/index.cjs",
+  "scripts": {
+    "start": "node scripts/start.cjs",
+    "start:settings": "node scripts/start.cjs --settings",
+    "postinstall": "node node_modules/electron/install.js",
+    "check": "node scripts/check.cjs",
+    "check:architecture": "node scripts/check-architecture.cjs",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write \"electron/main/db/**/*.cjs\" \"electron/main/ipc/**/*.cjs\" \"electron/main/services/clipboard-selection.cjs\" \"electron/preload/**/*.cjs\" \"src/features/capture/capture-agent-actions.js\" \"src/features/capture/capture-agent.css\" \"src/features/capture/capture-text.css\" \"src/features/widgets/WidgetsOptions.js\" \"src/features/widgets/WidgetsHelpers.js\" \"src/features/workbench/WorkbenchOptions.js\" \"src/features/workbench/WorkbenchHelpers.js\" \"tests/capture-agent-actions.test.cjs\" \"tests/db/**/*.cjs\" \"tests/ipc/**/*.cjs\" \"tests/preload/**/*.cjs\" \"tests/translate/clipboard-selection.test.cjs\" \"tests/widgets/model.test.cjs\" \"tests/widgets/view-render.test.cjs\" \"tests/workbench/**/*.cjs\" \"tests/note-store.test.cjs\" \"scripts/check-architecture.cjs\" \"eslint.config.cjs\" \"prettier.config.cjs\"",
+    "format:check": "prettier --check \"electron/main/db/**/*.cjs\" \"electron/main/ipc/**/*.cjs\" \"electron/main/services/clipboard-selection.cjs\" \"electron/preload/**/*.cjs\" \"src/features/capture/capture-agent-actions.js\" \"src/features/capture/capture-agent.css\" \"src/features/capture/capture-text.css\" \"src/features/widgets/WidgetsOptions.js\" \"src/features/widgets/WidgetsHelpers.js\" \"src/features/workbench/WorkbenchOptions.js\" \"src/features/workbench/WorkbenchHelpers.js\" \"tests/capture-agent-actions.test.cjs\" \"tests/db/**/*.cjs\" \"tests/ipc/**/*.cjs\" \"tests/preload/**/*.cjs\" \"tests/translate/clipboard-selection.test.cjs\" \"tests/widgets/model.test.cjs\" \"tests/widgets/view-render.test.cjs\" \"tests/workbench/**/*.cjs\" \"tests/note-store.test.cjs\" \"scripts/check-architecture.cjs\" \"eslint.config.cjs\" \"prettier.config.cjs\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "verify": "npm run check && npm run check:architecture && npm run lint && npm run format:check && npm run typecheck && npm test",
+    "widget:validate": "node scripts/validate-widget-plugin.cjs",
+    "widget:skill-install": "node scripts/install-widget-skill.cjs",
+    "widget:mock-repo": "node scripts/mock-widget-repo.cjs",
+    "build": "npm run build:antd",
+    "build:antd": "vite build --config vite.antd.config.mjs",
+    "audit:licenses": "node scripts/license-audit.cjs",
+    "test": "node scripts/test.cjs",
+    "update:keygen": "node scripts/update-keygen.cjs",
+    "release:manifest": "node scripts/release-manifest.cjs",
+    "release:verify": "node scripts/verify-release.cjs",
+    "prepare:dist": "node scripts/prepare-dist.cjs",
+    "build:installer": "node scripts/build-installer.cjs",
+    "pack:win": "node scripts/prepare-dist.cjs && electron-builder --win --dir",
+    "dist:win": "node scripts/prepare-dist.cjs && electron-builder --win zip && node scripts/build-installer.cjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "ant-design-vue": "^4.2.6",
+    "dayjs": "^1.11.13",
+    "electron": "45.3.3",
+    "electron-builder": "^26.0.12",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  }
+}

@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>miMoon 天气球 · I 眼概念</title>
+<style>
+  :root {
+    --bg: #0a0d16;
+    --card: #111624;
+    --line: #232b40;
+    --ink: #e7ecf8;
+    --muted: #8b95ad;
+    --accent: #8b7cf6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 500px at 18% -10%, rgba(139,124,246,.18), transparent 60%),
+      radial-gradient(700px 420px at 92% 0%, rgba(70,160,220,.12), transparent 60%),
+      var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  }
+  .page { width: 1440px; margin: 0 auto; padding: 54px 64px 40px; }
+  .eyebrow { font-size: 13px; letter-spacing: .28em; color: var(--accent); text-transform: uppercase; }
+  h1 { margin: 12px 0 6px; font-size: 42px; font-weight: 700; letter-spacing: -.02em; }
+  .sub { margin: 0; color: var(--muted); font-size: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 36px; }
+  .card {
+    background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    padding: 16px 16px 14px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.35);
+  }
+  .orb { width: 100%; height: auto; display: block; filter: drop-shadow(0 22px 34px rgba(0,0,0,.38)); }
+  .label { display: flex; align-items: baseline; justify-content: space-between; margin-top: 10px; }
+  .label b { font-size: 15px; font-weight: 600; }
+  .label span { font-size: 11px; color: var(--muted); }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
+
+  .library { margin-top: 44px; }
+  .library h2 { font-size: 22px; margin: 0 0 6px; font-weight: 650; }
+  .library p { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+  .expr-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  .expr {
+    background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 14px 8px 10px;
+    text-align: center;
+  }
+  .expr svg { width: 100%; height: auto; display: block; }
+  .expr b { display: block; font-size: 12px; font-weight: 600; margin-top: 6px; }
+  .expr span { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+  .foot {
+    margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; gap: 24px; color: var(--muted); font-size: 12.5px;
+  }
+  .foot b { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="eyebrow">miMoon · Weather Orb · I-Eyes</div>
+  <h1>一双 I 眼，一片天气</h1>
+  <p class="sub">眼睛只剩两枚竖向的 I 形胶囊，双眼外缘跨度约占球径 51%，idle 高度约 40%；情绪不靠眉毛和嘴巴，只靠长度、倾角、间距、上下位置和眨眼节奏。</p>
+
+  <div class="grid">
+
+    <!-- 晴天 · 小太阳 -->
+    <div class="card">
+      <svg class="orb" viewBox="0 0 300 300" role="img" aria-label="晴天小太阳">
+        <defs>
+          <radialGradient id="sunSky" cx="50%" cy="42%" r="66%">
+            <stop offset="0" stop-color="#FFF7D6"/><stop offset=".52" stop-color="#FFD98A"/><stop offset="1" stop-color="#F2A36B"/>
+          </radialGradient>
+          <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#FFF3B0" stop-opacity=".9"/><stop offset="1" stop-color="#FFF3B0" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="sunClip"><circle cx="150" cy="150" r="140"/></clipPath>
+        </defs>
+        <circle cx="150" cy="150" r="140" fill="url(#sunSky)"/>
+        <g clip-path="url(#sunClip)">
+          <circle cx="150" cy="150" r="122" fill="url(#sunGlow)"/>
+          <g stroke="#FFEDB8" stroke-width="2" opacity=".55" stroke-linecap="round">
+            <line x1="150" y1="20" x2="150" y2="38"/><line x1="150" y1="262" x2="150" y2="280"/>
+            <line x1="20" y1="150" x2="38" y2="150"/><line x1="262" y1="150" x2="280" y2="150"/>
+            <line x1="58" y1="58" x2="71" y2="71"/><line x1="229" y1="229" x2="242" y2="242"/>
+            <line x1="242" y1="58" x2="229" y2="71"/><line x1="71" y1="229" x2="58" y2="242"/>
+            <line x1="105" y1="30" x2="112" y2="46"/><line x1="195" y1="254" x2="188" y2="270"/>
+            <line x1="30" y1="105" x2="46" y2="112"/><line x1="254" y1="195" x2="270" y2="188"/>
+          </g>
+          <circle cx="150" cy="150" r="98" fill="#FFE28D"/>
+          <circle cx="150" cy="150" r="98" fill="none" stroke="#FFF6D8" stroke-width="2" opacity=".55"/>
+          <ellipse cx="84" cy="232" rx="42" ry="20" fill="#FFF8E8" opacity=".38"/>
+          <ellipse cx="222" cy="238" rx="46" ry="22" fill="#FFF8E8" opacity=".3"/>
+          <use href="#e-happy" transform="translate(150 150)" style="color:#74450F"/>
+        </g>
+        <circle cx="150" cy="150" r="139" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>
+        <circle cx="150" cy="150" r="132" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="10"/>
+      </svg>
+      <div class="label"><b><span class="dot" style="background:#FFC857"></span>晴天 · 小太阳</b><span>开心 / 短、上移、内倾</span></div>
+    </div>
+
+    <!-- 夜晚 · 小月亮 -->
+    <div class="card">
+      <svg class="orb" viewBox="0 0 300 300" role="img" aria-label="夜晚小月亮">
+        <defs>
+          <radialGradient id="moonSky" cx="50%" cy="40%" r="70%">
+            <stop offset="0" stop-color="#27315C"/><stop offset=".55" stop-color="#141B3A"/><stop offset="1" stop-color="#070A18"/>
+          </radialGradient>
+          <radialGradient id="moonHalo" cx="50%" cy="50%" r="50%">
+            <stop offset=".55" stop-color="#FFF8D8" stop-opacity=".24"/><stop offset="1" stop-color="#FFF8D8" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="moonClip"><circle cx="150" cy="150" r="140"/></clipPath>
+        </defs>
+        <circle cx="150" cy="150" r="140" fill="url(#moonSky)"/>
+        <g clip-path="url(#moonClip)">
+          <g fill="#FFF9E8">
+            <circle cx="54" cy="58" r="2.4" opacity=".9"/><circle cx="92" cy="36" r="1.6" opacity=".6"/>
+            <circle cx="236" cy="62" r="2.2" opacity=".85"/><circle cx="262" cy="112" r="1.5" opacity=".55"/>
+            <circle cx="42" cy="150" r="1.7" opacity=".6"/><circle cx="72" cy="222" r="2.1" opacity=".8"/>
+            <circle cx="228" cy="226" r="1.8" opacity=".65"/><circle cx="252" cy="186" r="2.3" opacity=".8"/>
+            <circle cx="118" cy="62" r="1.4" opacity=".5"/><circle cx="196" cy="34" r="1.4" opacity=".5"/>
+            <circle cx="34" cy="196" r="1.4" opacity=".5"/><circle cx="268" cy="238" r="1.3" opacity=".45"/>
+          </g>
+          <circle cx="150" cy="150" r="120" fill="url(#moonHalo)"/>
+          <circle cx="150" cy="150" r="98" fill="#F2EEE3"/>
+          <circle cx="150" cy="150" r="98" fill="none" stroke="#FFFDF4" stroke-width="2" opacity=".7"/>
+          <g fill="#DAD3C4" opacity=".75">
+            <circle cx="116" cy="112" r="17"/><circle cx="190" cy="124" r="11"/>
+            <circle cx="178" cy="190" r="15"/><circle cx="112" cy="194" r="8"/>
+            <circle cx="150" cy="76" r="6"/><circle cx="222" cy="158" r="5"/>
+          </g>
+          <use href="#e-sleepy" transform="translate(150 150)" style="color:#2B2B36"/>
+          <text x="206" y="106" fill="#FFF6D8" font-size="20" font-family="'Segoe UI',sans-serif" opacity=".55" font-style="italic">z</text>
+          <text x="220" y="90" fill="#FFF6D8" font-size="14" font-family="'Segoe UI',sans-serif" opacity=".38" font-style="italic">z</text>
+        </g>
+        <circle cx="150" cy="150" r="139" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>
+        <circle cx="150" cy="150" r="132" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="10"/>
+      </svg>
+      <div class="label"><b><span class="dot" style="background:#C9D2F0"></span>夜晚 · 小月亮</b><span>困倦 / 缩到很短</span></div>
+    </div>
+
+    <!-- 多云 · 白云 -->
+    <div class="card">
+      <svg class="orb" viewBox="0 0 300 300" role="img" aria-label="多云白云">
+        <defs>
+          <linearGradient id="cloudSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#C9EBFF"/><stop offset="1" stop-color="#F4FBFF"/>
+          </linearGradient>
+          <radialGradient id="cloudSun" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#FFD06B"/>
+          </radialGradient>
+          <clipPath id="cloudClip"><circle cx="150" cy="150" r="140"/></clipPath>
+        </defs>
+        <circle cx="150" cy="150" r="140" fill="url(#cloudSky)"/>
+        <g clip-path="url(#cloudClip)">
+          <circle cx="236" cy="66" r="30" fill="url(#cloudSun)"/>
+          <circle cx="236" cy="66" r="42" fill="#FFE9A8" opacity=".22"/>
+          <g fill="#D8ECF8" opacity=".9">
+            <circle cx="96" cy="188" r="48"/><circle cx="150" cy="170" r="62"/>
+            <circle cx="206" cy="188" r="50"/><rect x="96" y="184" width="110" height="46" rx="23"/>
+          </g>
+          <g fill="#FFFFFF">
+            <circle cx="106" cy="176" r="44"/><circle cx="152" cy="160" r="57"/>
+            <circle cx="198" cy="178" r="44"/><rect x="106" y="176" width="92" height="44" rx="22"/>
+          </g>
+          <use href="#e-curious" transform="translate(150 162)" style="color:#243447"/>
+        </g>
+        <circle cx="150" cy="150" r="139" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.5"/>
+        <circle cx="150" cy="150" r="132" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="10"/>
+      </svg>
+      <div class="label"><b><span class="dot" style="background:#FFFFFF"></span>多云 · 白云</b><span>好奇 / 长短不一</span></div>
+    </div>
+
+    <!-- 阴天 · 乌云 -->
+    <div class="card">
+      <svg class="orb" viewBox="0 0 300 300" role="img" aria-label="阴天乌云">
+        <defs>
+          <linearGradient id="stormSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#343E59"/><stop offset="1" stop-color="#77839E"/>
+          </linearGradient>
+          <radialGradient id="stormFace" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#B7C1D2" stop-opacity=".55"/><stop offset="1" stop-color="#B7C1D2" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="stormClip"><circle cx="150" cy="150" r="140"/></clipPath>
+        </defs>
+        <circle cx="150" cy="150" r="140" fill="url(#stormSky)"/>
+        <g clip-path="url(#stormClip)">
+          <g fill="#5A6684">
+            <circle cx="94" cy="176" r="50"/><circle cx="150" cy="156" r="64"/>
+            <circle cx="208" cy="176" r="50"/><rect x="94" y="170" width="114" height="54" rx="27"/>
+          </g>
+          <g fill="#48536E">
+            <circle cx="106" cy="168" r="45"/><circle cx="152" cy="150" r="58"/>
+            <circle cx="198" cy="168" r="45"/><rect x="106" y="166" width="92" height="50" rx="25"/>
+          </g>
+          <circle cx="150" cy="156" r="62" fill="url(#stormFace)"/>
+          <use href="#e-angry" transform="translate(150 156)" style="color:#141824"/>
+          <path d="M239 168 L229 190 L240 189 L231 212 L252 184 L240 186 L249 168Z" fill="#FFD86B" opacity=".9"/>
+        </g>
+        <circle cx="150" cy="150" r="139" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>
+        <circle cx="150" cy="150" r="132" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/>
+      </svg>
+      <div class="label"><b><span class="dot" style="background:#77839E"></span>阴天 · 乌云</b><span>闹脾气 / 短、下移、内倾</span></div>
+    </div>
+
+    <!-- 下雨 · 小雨 -->
+    <div class="card">
+      <svg class="orb" viewBox="0 0 300 300" role="img" aria-label="下雨小雨">
+        <defs>
+          <linearGradient id="rainSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#6F8FB5"/><stop offset="1" stop-color="#B9CEDF"/>
+          </linearGradient>
+          <radialGradient id="rainFace" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#E8F1F8" stop-opacity=".55"/><stop offset="1" stop-color="#E8F1F8" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="rainClip"><circle cx="150" cy="150" r="140"/></clipPath>
+        </defs>
+        <circle cx="150" cy="150" r="140" fill="url(#rainSky)"/>
+        <g clip-path="url(#rainClip)">
+          <g fill="#8FA3BC">
+            <circle cx="98" cy="92" r="48"/><circle cx="150" cy="76" r="60"/>
+            <circle cx="202" cy="92" r="48"/><rect x="98" y="86" width="104" height="44" rx="22"/>
+          </g>
+          <g fill="#7C90AA">
+            <circle cx="110" cy="86" r="42"/><circle cx="152" cy="72" r="54"/>
+            <circle cx="194" cy="86" r="42"/><rect x="110" y="80" width="84" height="40" rx="20"/>
+          </g>
+          <g stroke="#DDEBF5" stroke-width="2.2" opacity=".62" stroke-linecap="round">
+            <line x1="72" y1="128" x2="66" y2="152"/><line x1="98" y1="138" x2="92" y2="164"/>
+            <line x1="124" y1="126" x2="118" y2="150"/><line x1="150" y1="140" x2="144" y2="168"/>
+            <line x1="176" y1="128" x2="170" y2="154"/><line x1="202" y1="140" x2="196" y2="166"/>
+            <line x1="228" y1="126" x2="222" y2="150"/><line x1="84" y1="176" x2="78" y2="202"/>
+            <line x1="110" y1="188" x2="104" y2="216"/><line x1="136" y1="180" x2="130" y2="206"/>
+            <line x1="164" y1="190" x2="158" y2="218"/><line x1="190" y1="182" x2="184" y2="208"/>
+            <line x1="216" y1="190" x2="210" y2="216"/><line x1="238" y1="172" x2="232" y2="196"/>
+            <line x1="64" y1="214" x2="58" y2="238"/><line x1="96" y1="228" x2="90" y2="252"/>
+            <line x1="128" y1="222" x2="122" y2="246"/><line x1="176" y1="228" x2="170" y2="252"/>
+            <line x1="208" y1="220" x2="202" y2="244"/><line x1="240" y1="230" x2="234" y2="254"/>
+          </g>
+          <circle cx="150" cy="170" r="68" fill="url(#rainFace)"/>
+          <use href="#e-sad" transform="translate(150 170)" style="color:#1B2430"/>
+          <ellipse cx="150" cy="264" rx="86" ry="18" fill="#A9C4D9" opacity=".55"/>
+          <g opacity=".8">
+            <path d="M238 116 C230 130 230 140 238 146 C246 140 246 130 238 116Z" fill="#EAF5FF" opacity=".55"/>
+            <circle cx="235" cy="137" r="2.4" fill="#FFFFFF" opacity=".8"/>
+          </g>
+        </g>
+        <circle cx="150" cy="150" r="139" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/>
+        <circle cx="150" cy="150" r="132" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="10"/>
+      </svg>
+      <div class="label"><b><span class="dot" style="background:#8FA3BC"></span>下雨 · 小雨</b><span>担心 / 长、下移、外倾</span></div>
+    </div>
+
+    <!-- 下雪 · 初雪 -->
+    <div class="card">
+      <svg class="orb" viewBox="0 0 300 300" role="img" aria-label="下雪初雪">
+        <defs>
+          <linearGradient id="snowSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#C9D8F0"/><stop offset="1" stop-color="#F7FAFF"/>
+          </linearGradient>
+          <radialGradient id="snowHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="snowClip"><circle cx="150" cy="150" r="140"/></clipPath>
+        </defs>
+        <circle cx="150" cy="150" r="140" fill="url(#snowSky)"/>
+        <g clip-path="url(#snowClip)">
+          <g fill="#FFFFFF" opacity=".95">
+            <circle cx="104" cy="92" r="44"/><circle cx="150" cy="78" r="54"/>
+            <circle cx="198" cy="92" r="44"/><rect x="104" y="86" width="94" height="42" rx="21"/>
+          </g>
+          <circle cx="150" cy="170" r="88" fill="url(#snowHalo)"/>
+          <g stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity=".9">
+            <g transform="translate(66,146)"><line x1="-6" y1="0" x2="6" y2="0"/><line x1="-3" y1="-5" x2="3" y2="5"/><line x1="-3" y1="5" x2="3" y2="-5"/></g>
+            <g transform="translate(234,132)"><line x1="-5" y1="0" x2="5" y2="0"/><line x1="-2.5" y1="-4" x2="2.5" y2="4"/><line x1="-2.5" y1="4" x2="2.5" y2="-4"/></g>
+            <g transform="translate(78,224)"><line x1="-5" y1="0" x2="5" y2="0"/><line x1="-2.5" y1="-4" x2="2.5" y2="4"/><line x1="-2.5" y1="4" x2="2.5" y2="-4"/></g>
+            <g transform="translate(218,226)"><line x1="-6" y1="0" x2="6" y2="0"/><line x1="-3" y1="-5" x2="3" y2="5"/><line x1="-3" y1="5" x2="3" y2="-5"/></g>
+            <g transform="translate(128,214)"><line x1="-4" y1="0" x2="4" y2="0"/><line x1="-2" y1="-3.5" x2="2" y2="3.5"/><line x1="-2" y1="3.5" x2="2" y2="-3.5"/></g>
+            <g transform="translate(182,206)"><line x1="-4" y1="0" x2="4" y2="0"/><line x1="-2" y1="-3.5" x2="2" y2="3.5"/><line x1="-2" y1="3.5" x2="2" y2="-3.5"/></g>
+            <g transform="translate(104,258)"><line x1="-4" y1="0" x2="4" y2="0"/><line x1="-2" y1="-3.5" x2="2" y2="3.5"/><line x1="-2" y1="3.5" x2="2" y2="-3.5"/></g>
+            <g transform="translate(204,262)"><line x1="-4" y1="0" x2="4" y2="0"/><line x1="-2" y1="-3.5" x2="2" y2="3.5"/><line x1="-2" y1="3.5" x2="2" y2="-3.5"/></g>
+          </g>
+          <use href="#e-happy" transform="translate(150 166)" style="color:#2B3A4A"/>
+        </g>
+        <circle cx="150" cy="150" r="139" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.5"/>
+        <circle cx="150" cy="150" r="132" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="10"/>
+      </svg>
+      <div class="label"><b><span class="dot" style="background:#EAF2FF"></span>下雪 · 初雪</b><span>开心 / 短、上移、内倾</span></div>
+    </div>
+
+  </div>
+
+  <section class="library">
+    <h2>同一双 I 眼，六种情绪</h2>
+    <p>不加眉毛、嘴巴、瞳孔；只改两枚竖条的长度、倾角、间距和上下位置。</p>
+    <div class="expr-grid">
+      <div class="expr">
+        <svg viewBox="0 0 200 170"><use href="#e-idle" transform="translate(100 85) scale(0.9)" style="color:#E7ECF8"/></svg>
+        <b>待机</b><span>等长 / 微呼吸</span>
+      </div>
+      <div class="expr">
+        <svg viewBox="0 0 200 170"><use href="#e-happy" transform="translate(100 85) scale(0.9)" style="color:#FFC857"/></svg>
+        <b>开心</b><span>变短 / 上移内倾</span>
+      </div>
+      <div class="expr">
+        <svg viewBox="0 0 200 170"><use href="#e-sleepy" transform="translate(100 85) scale(0.9)" style="color:#AEB8D8"/></svg>
+        <b>困倦</b><span>缩到很短 / 下移</span>
+      </div>
+      <div class="expr">
+        <svg viewBox="0 0 200 170"><use href="#e-angry" transform="translate(100 85) scale(0.9)" style="color:#FF7A6E"/></svg>
+        <b>生气</b><span>变短 / 内倾</span>
+      </div>
+      <div class="expr">
+        <svg viewBox="0 0 200 170"><use href="#e-sad" transform="translate(100 85) scale(0.9)" style="color:#7FB3E8"/></svg>
+        <b>失落</b><span>变长 / 外倾下移</span>
+      </div>
+      <div class="expr">
+        <svg viewBox="0 0 200 170"><use href="#e-surprised" transform="translate(100 85) scale(0.9)" style="color:#E7ECF8"/></svg>
+        <b>惊讶</b><span>变长 / 间距变大</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <div><b>眼睛规格</b>　两枚 44×120 的竖向胶囊（300 viewBox），中心距 110；双眼外缘跨度 154（≈51% 球径），idle 高度 40%；最大 1.3×，始终在中心安全区内。</div>
+    <div><b>情绪参数</b>　长度 / 倾角 / 间距 / 上下位置 / 眨眼节奏；不加眉毛、嘴巴、瞳孔。</div>
+  </div>
+</div>
+
+<!-- 可复用的 I 眼 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="e-idle" fill="currentColor">
+      <rect x="-77" y="-60" width="44" height="120" rx="22"/>
+      <rect x="33" y="-60" width="44" height="120" rx="22"/>
+    </g>
+    <g id="e-happy" fill="currentColor">
+      <rect x="-77" y="-40" width="44" height="72" rx="22" transform="rotate(11 -55 0)"/>
+      <rect x="33" y="-40" width="44" height="72" rx="22" transform="rotate(-11 55 0)"/>
+    </g>
+    <g id="e-sleepy" fill="currentColor">
+      <rect x="-77" y="-7" width="44" height="26" rx="13"/>
+      <rect x="33" y="-6" width="44" height="26" rx="13"/>
+    </g>
+    <g id="e-angry" fill="currentColor">
+      <rect x="-76" y="-48" width="42" height="100" rx="21" transform="rotate(14 -55 0)"/>
+      <rect x="34" y="-48" width="42" height="100" rx="21" transform="rotate(-14 55 0)"/>
+    </g>
+    <g id="e-sad" fill="currentColor">
+      <rect x="-76" y="-60" width="42" height="126" rx="21" transform="rotate(-10 -55 0)"/>
+      <rect x="34" y="-60" width="42" height="126" rx="21" transform="rotate(10 55 0)"/>
+    </g>
+    <g id="e-surprised" fill="currentColor">
+      <rect x="-85" y="-78" width="46" height="156" rx="23"/>
+      <rect x="39" y="-78" width="46" height="156" rx="23"/>
+    </g>
+    <g id="e-curious" fill="currentColor">
+      <rect x="-77" y="-60" width="44" height="120" rx="22" transform="translate(2 0) rotate(3 -55 0)"/>
+      <rect x="33" y="-50" width="42" height="100" rx="21" transform="translate(2 0) rotate(-2 55 0)"/>
+    </g>
+  </defs>
+</svg>
+</body>
+</html>

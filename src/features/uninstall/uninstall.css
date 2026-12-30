@@ -1,0 +1,149 @@
+/* 卸载窗口：480×420 卡片。 */
+
+body[data-kind="uninstall"] .uninstall-card {
+  width: 480px;
+  height: 420px;
+}
+
+.uninstall-headline {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.uninstall-badge {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  color: var(--danger);
+}
+
+.uninstall-badge svg {
+  width: 20px;
+  height: 20px;
+}
+
+.uninstall-headline h1 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.uninstall-headline p {
+  margin: 0;
+  color: var(--panel-muted);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.uninstall-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--panel-line);
+  background: var(--panel-field);
+  font-size: 11.5px;
+}
+
+.uninstall-info div {
+  display: flex;
+  gap: 12px;
+}
+
+.uninstall-info dt {
+  width: 64px;
+  flex: 0 0 64px;
+  color: var(--panel-muted);
+}
+
+.uninstall-info dd {
+  margin: 0;
+  min-width: 0;
+  word-break: break-all;
+  user-select: text;
+}
+
+.uninstall-data {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--panel-line);
+  background: var(--panel-field);
+}
+
+.uninstall-data-text b {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.uninstall-data-text span {
+  display: block;
+  margin-top: 3px;
+  color: var(--panel-muted);
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+.uninstall-data input {
+  width: 15px;
+  height: 15px;
+  margin: 2px 0 0;
+  accent-color: var(--danger);
+  flex: 0 0 15px;
+}
+
+.uninstall-running {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.uninstall-running .mi-title {
+  margin: 0;
+}
+
+.uninstall-spinner {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--panel-line);
+  border-top-color: var(--accent);
+  animation: uninstall-spin 900ms linear infinite;
+}
+
+@keyframes uninstall-spin {
+  to { transform: rotate(360deg); }
+}
+
+.uninstall-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  color: var(--panel-muted);
+  font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uninstall-spinner {
+    animation-duration: 2s;
+  }
+}
